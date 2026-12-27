@@ -7,17 +7,17 @@
 <p align="center"><b>Windows без лишнего.</b><br>Панель задач, Проводник, поиск файлов и диспетчер задач, переписанные на Rust: нативно, компактно и быстро.</p>
 
 <p align="center">
-  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Последний релиз"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Загрузки"></a>
+  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Сборка"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord оригинала"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Звёзды"></a>
 </p>
 
 <p align="center">
@@ -27,15 +27,15 @@
   <a href="#бенчмарк">Бенчмарк</a> ·
   <a href="#сообщество">Сообщество</a> ·
   <a href="https://discord.gg/5H4r7kBsxP">Discord оригинала</a> ·
-  <a href="CODE_SIGNING.md">Code signing policy</a>
+  <a href="CODE_SIGNING.md">Политика подписи и конфиденциальности</a>
 </p>
 
-<p align="center"><a href="README.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.en.md">English</a> · <b>Русский</b> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Рабочий стол WinRust в стиле «Обычный»: Rust Explorer и Параметры на сине-оранжевых обоях, внизу панель со значками программ, загрузкой ЦП и памяти" width="100%"></p>
 
 > [!WARNING]
-> **Сначала прочитайте.** WinRust отключает поиск Windows, прячет панель задач и может отключить Проводник как оболочку. Exe не подписан, поэтому SmartScreen покажет предупреждение. Перед установкой установщик пытается создать точку восстановления (Windows делает её только при включённой защите системы и не чаще раза в сутки), поэтому сначала попробуйте на запасной машине или в виртуалке.
+> **Сначала прочитайте.** WinRust отключает поиск Windows, прячет панель задач и может отключить Проводник как оболочку. Исполняемый файл не имеет подписи Windows Authenticode, поэтому SmartScreen может показать предупреждение. Подпись манифеста обновлений Ed25519 и SHA-256 проверяются отдельно. Перед установкой установщик пытается создать точку восстановления (Windows делает её только при включённой защите системы и не чаще раза в сутки), поэтому сначала попробуйте на запасной машине или в виртуалке.
 >
 > Скачивайте только из [GitHub Releases](https://github.com/yavasilek/WinRust/releases); `winrust.com` не наш.
 
@@ -58,6 +58,8 @@
 
 </details>
 
+<a id="why-winrust"></a>
+
 ## Почему WinRust
 
 <p align="center"><b>185×</b> быстрее поиск · <b>46 МБ</b> оболочка · <b>13</b> стилей · <b>15</b> языков</p>
@@ -75,6 +77,8 @@
 </tr>
 </table>
 
+<a id="see-it"></a>
+
 ## Как выглядит
 
 <table>
@@ -88,7 +92,11 @@
 </tr>
 </table>
 
+<a id="install"></a>
+
 ## Установка
+
+[**Скачать актуальный установщик Windows x64**](https://github.com/yavasilek/WinRust/releases/latest) · [Все версии](https://github.com/yavasilek/WinRust/releases) · [SHA-256 и подпись](CODE_SIGNING.md).
 
 1. Скачайте `WinRust.exe` из [последнего релиза](https://github.com/yavasilek/WinRust/releases/latest) (Windows 10/11, x64).
 2. Запустите от имени администратора.
@@ -113,6 +121,8 @@
 
 </details>
 
+<a id="antivirus-warnings"></a>
+
 ## Предупреждения антивирусов
 
 Некоторые антивирусы (Kaspersky, ESET, несколько движков на VirusTotal) помечают `WinRust.exe` или удаляют одну из программ, которые он распаковывает. Это эвристические догадки, а не сигнатура известного вируса. WinRust кажется им подозрительным, потому что:
@@ -128,6 +138,8 @@
 
 Если установщик пишет, что файл удалён, его забрал антивирус: верните файл из карантина и, пожалуйста, сообщите производителю о ложном срабатывании (у большинства для этого есть форма на сайте).
 
+<a id="remove"></a>
+
 ## Удаление
 
 - **Удалить WinRust** на первой странице установщика откатывает всё: возвращаются поиск Windows, панель задач, Проводник и службы.
@@ -137,6 +149,8 @@
 - **Если на экране не осталось панели или рабочего стола:** Ctrl+Alt+Del → Диспетчер задач → Запустить новую задачу → `explorer.exe`, затем откройте установщик и нажмите «Удалить WinRust».
 
 При удалении `rust-explorer` восстанавливает настройки запуска служб и порог группировки svchost, сохранённые перед установкой. Службы, у которых менялись настройки запуска, также возвращаются в сохранённое состояние: запущена или остановлена. Старые установки восстанавливают только те значения, которые были сохранены.
+
+<a id="what-gets-installed"></a>
 
 ## Что ставится
 
@@ -256,6 +270,8 @@
 
 Все изменения, кроме `purge`, обратимы: удаление возвращает те значения, что были до установки.
 
+<a id="styles"></a>
+
 ## Стили
 
 Шестерёнка в левом краю панели открывает **Настройки панели**; стиль, выбранный на странице **Тема**, сразу применяется к панели, файловому менеджеру (rust-explorer) и окну поиска (Alt+Space):
@@ -304,6 +320,8 @@
 Включите **Прозрачный фон превью окон** в настройках панели (раздел прозрачности), чтобы края превью Alt+Tab и панели задач стали полупрозрачными; карточки, заголовки и живые миниатюры остаются непрозрачными. По умолчанию выключено и не зависит от **Непрозрачности панели**.
 
 </details>
+
+<a id="benchmark"></a>
 
 ## Бенчмарк
 
@@ -354,16 +372,20 @@
 
 </details>
 
+<a id="community"></a>
+
 ## Сообщество
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord оригинала" height="42"></a>
 </p>
 <p align="center">Вопросы, помощь, идеи и ваши сетапы: общайтесь с другими пользователями и разработчиком на русском и английском.</p>
 
 - **Нашли баг или хотите фичу?** [Откройте issue](https://github.com/yavasilek/WinRust/issues/new). Укажите версию Windows и какие плагины стоят; если дело в установщике, приложите конец `%ProgramData%\plugin-launcher\install.log`. Писать можно по-русски.
 - **Pull request'ы приветствуются.** Один PR: одно исправление или одна фича, собранные и проверенные (`cargo test --workspace`). Большие PR, где смешано много всего, сложно проверить, их закрывают.
 - **Переводы** живут в коде: макросы `t!` / `tf!` в `common/`. Новый язык добавляется туда и в каждый текст.
+
+<a id="star-history"></a>
 
 ## История звёзд
 
@@ -377,6 +399,8 @@
   </a>
 </p>
 
+<a id="contributors"></a>
+
 ## Участники
 
 <p align="center">Спасибо всем, кто помогает делать WinRust.</p>
@@ -385,6 +409,8 @@
     <img src="https://contrib.rocks/image?repo=yavasilek/WinRust" alt="Участники WinRust">
   </a>
 </p>
+
+<a id="for-developers"></a>
 
 ## Для разработчиков
 
@@ -464,7 +490,7 @@ scripts/        сборка, обновление, релиз
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
 ```
-Результат: `target\release\plugin-launcher.exe`, внутри все плагины. Закройте запущенный установщик перед сборкой. Тесты: `cargo test --workspace` (и `cargo test` в `plugins\rust-search`). CI делает то же самое при каждом пуше для x64 и ARM64 (`.github/workflows/build.yml`).
+Результат: `target\release\plugin-launcher.exe`, внутри все плагины. Закройте запущенный установщик перед сборкой. Тесты: `cargo test --workspace` (и `cargo test` в `plugins\rust-search`). CI делает то же самое при каждом пуше для x64 и ARM64 (`.github/workflows/build.yml`). Публичный подписанный релиз x64 выпускается отдельным процессом [Fork release](https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml): сборка, тестирование, подпись манифеста, публикация. Открытый ключ встроен в приложение.
 
 | Скрипт | Что делает |
 |---|---|
@@ -504,6 +530,8 @@ plugin-launcher autoupdate               (проверить обновлени�
 2. Строка в `payload.txt`.
 3. `src/install/<имя>.rs` с парой install/uninstall (и строка `mod` в `src/install/mod.rs`). Перед любым изменением сохраните исходные значения, чтобы удаление могло их вернуть.
 4. Запись в `PLUGINS` (`src/main.rs`). Окно, его высота и командная строка подхватят её сами.
+
+<a id="license"></a>
 
 ## Лицензия
 

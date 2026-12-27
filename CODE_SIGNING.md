@@ -1,29 +1,31 @@
-# Code signing policy
+# Политика подписи и конфиденциальности
 
-**Status:** This independent fork is not Authenticode-signed. Windows SmartScreen may warn. Its update manifest is separately signed with an Ed25519 key belonging to this fork; the installer verifies this signature and SHA-256 before applying an update.
+[English version](CODE_SIGNING.en.md)
 
-Original authors and original signing policy: [HuhDept/WinRust](https://github.com/HuhDept/WinRust/blob/main/CODE_SIGNING.md). The fork maintainer is [yavasilek](https://github.com/yavasilek). The upstream signing team does not approve releases of this fork.
+**Статус:** независимый форк WinRust не подписан сертификатом Windows Authenticode, поэтому SmartScreen может отобразить предупреждение. Манифест обновлений подписывается отдельным ключом Ed25519 этого форка. Перед применением обновления программа проверяет подпись манифеста и SHA-256 каждого файла.
 
-## Privacy
+Собственные релизы: [yavasilek/WinRust](https://github.com/yavasilek/WinRust/releases). Оригинальный проект и его авторы: [HuhDept/WinRust](https://github.com/HuhDept/WinRust/blob/main/CODE_SIGNING.md). Команда оригинального проекта не утверждает релизы форка.
 
-WinRust has no telemetry, analytics or accounts. It connects to the network only as follows:
+## Конфиденциальность
 
-| When | Where | What for |
+WinRust не требует учётной записи и не использует собственную телеметрию. Сетевые подключения:
+
+| Когда | Куда | Для чего |
 |---|---|---|
-| The installer window opens, or you check for updates | GitHub (this repository's releases) | to see whether a newer version exists |
-| At boot and daily, once a component is installed | GitHub (this repository's releases) | automatic updates. Turn off with `WinRust.exe autoupdate off` |
-| Windows reports that there is no internet, while the WinRust bar runs | TCP connection to `1.1.1.1` or `8.8.8.8`, port 443, no data sent | to check the network icon against reality |
-| You open the mod store or install a mod | GitHub (`raw.githubusercontent.com`) | the mod list and mod files |
-| You use the app store | GitHub for the app list and block list; the download address given in the app's manifest | to show and install community apps |
-| You switch on Rusty lyrics and Spotify plays a song | [LRCLIB](https://lrclib.net) (`lrclib.net`) | the song's artist, title and length, to get its lyrics. Off until you switch it on |
-| A mod that you installed asks for data | only the hosts named in the mod's `net:` permission | whatever the mod does |
-| You set an upload address for screenshots | that address only | to upload your screenshot. Nothing is sent without it |
-| You turn on the weekly `winget upgrade` | the sources configured in winget | to update your apps |
+| Запуск установщика или ручная проверка обновлений | GitHub, релизы этого форка | Проверка новой версии |
+| При загрузке и каждый час при наличии интернета после установки | GitHub, релизы этого форка | Автоматическое обновление; отключить можно командой `WinRust.exe autoupdate off` |
+| Windows считает, что интернета нет, а панель WinRust работает | TCP к `1.1.1.1` или `8.8.8.8`, порт 443 | Проверка соединения, без отправки данных приложения |
+| Открытие магазина модов или установка мода | GitHub (`raw.githubusercontent.com`) | Список и файлы модов |
+| Магазин приложений | GitHub для списка и списка блокировки, адрес загрузки из манифеста | Просмотр и установка приложений сообщества |
+| Включён Rusty Lyrics и Spotify воспроизводит музыку | [LRCLIB](https://lrclib.net) | Исполнитель, название и длительность трека для поиска текста песни |
+| Установленный мод запрашивает данные | Хосты, указанные в разрешении `net:` | Функции, предусмотренные модом |
+| Настроен адрес выгрузки снимков экрана | Только выбранный адрес | Выгрузка снимка; без настройки ничего не отправляется |
+| Включено еженедельное обновление через `winget upgrade` | Источники winget | Обновление приложений |
 
-As with any web request, the servers above see your IP address. Their own privacy policies apply, for example [GitHub's](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+Как и при любых сетевых запросах, указанные серверы видят IP-адрес. Действуют их политики конфиденциальности, например [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-Community `.txt` mods run arbitrary commands and can use the network in any way. Read a mod before you install it.
+Моды сообщества в формате `.txt` могут выполнять произвольные команды и использовать сеть. Проверяйте содержимое перед установкой.
 
-## System changes and removal
+## Изменения системы и удаление
 
-What each component changes in Windows is listed in the [README](README.md#what-gets-installed). Components can be removed in the installer or with `WinRust.exe uninstall <name>`. The exception is **purge**, which removes bundled Windows apps and cannot be undone.
+Список изменений Windows по каждому компоненту — в [основном README](README.md#что-ставится). Компоненты можно удалять в установщике или командой `WinRust.exe uninstall <имя>`. Исключение — **purge**: удаление встроенных приложений Windows необратимо.
