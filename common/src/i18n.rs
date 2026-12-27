@@ -4,7 +4,7 @@ use std::{
     sync::atomic::{AtomicU8, AtomicU64, Ordering::Relaxed},
 };
 
-/// The UI languages. The Windows display language by default (English if untranslated); the choice lives in %ProgramData%\WinRust\lang.txt.
+/// The UI languages. Russian by default (English if untranslated); the choice lives in %ProgramData%\WinRust\lang.txt.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Lang {
     En,
@@ -131,7 +131,7 @@ pub fn lang() -> Lang {
         13 => Lang::Ar,
         14 => Lang::Pl,
         _ => {
-            let l = file().and_then(|f| std::fs::read_to_string(f).ok()).map_or_else(system_lang, |s| Lang::parse(&s));
+            let l = preferred_language(file().and_then(|f| std::fs::read_to_string(f).ok()).as_deref());
             LANG.store(l as u8, Relaxed);
             LANG_AT.store(now_ms(), Relaxed);
             l
@@ -139,31 +139,9 @@ pub fn lang() -> Lang {
     }
 }
 
-/// Until a language is picked (no lang.txt yet, e.g. the installer's first start): the Windows display language,
-/// English when we have no translation for it (#172).
-fn system_lang() -> Lang {
-    lang_of_langid(unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() })
-}
-
-/// The language of a Windows LANGID, by its primary language (the low 10 bits).
-fn lang_of_langid(id: u16) -> Lang {
-    match id & 0x3FF {
-        0x19 => Lang::Ru,
-        0x11 => Lang::Ja,
-        0x16 => Lang::Pt,
-        0x04 if matches!(id >> 10, 1 | 3 | 5) => Lang::ZhTw, // Taiwan, Hong Kong, Macau
-        0x04 => Lang::Zh,
-        0x05 => Lang::Cs,
-        0x1F => Lang::Tr,
-        0x0C => Lang::Fr,
-        0x07 => Lang::De,
-        0x0A => Lang::Es,
-        0x12 => Lang::Ko,
-        0x22 => Lang::Uk,
-        0x01 => Lang::Ar,
-        0x15 => Lang::Pl,
-        _ => Lang::En,
-    }
+/// Until a language is picked (no lang.txt yet), the fork defaults to Russian.
+fn preferred_language(saved: Option<&str>) -> Lang {
+    saved.map_or(Lang::Ru, Lang::parse)
 }
 
 fn now_ms() -> u64 {
@@ -223,24 +201,13 @@ mod tests {
     }
 
     #[test]
-    fn langid_maps_to_ui_language() {
-        assert_eq!(lang_of_langid(0x0419), Lang::Ru); // ru-RU
-        assert_eq!(lang_of_langid(0x0411), Lang::Ja);
-        assert_eq!(lang_of_langid(0x0416), Lang::Pt); // pt-BR
-        assert_eq!(lang_of_langid(0x0816), Lang::Pt); // pt-PT
-        assert_eq!(lang_of_langid(0x0804), Lang::Zh); // zh-CN
-        assert_eq!(lang_of_langid(0x0409), Lang::En);
-        assert_eq!(lang_of_langid(0x0405), Lang::Cs); // cs-CZ
-        assert_eq!(lang_of_langid(0x0C0A), Lang::Es); // es-ES
-        assert_eq!(lang_of_langid(0x0407), Lang::De); // de-DE
-        assert_eq!(lang_of_langid(0x040C), Lang::Fr); // fr-FR
-        assert_eq!(lang_of_langid(0x041F), Lang::Tr); // tr-TR
-        assert_eq!(lang_of_langid(0x0404), Lang::ZhTw); // zh-TW
-        assert_eq!(lang_of_langid(0x0C04), Lang::ZhTw); // zh-HK
-        assert_eq!(lang_of_langid(0x0412), Lang::Ko); // ko-KR
-        assert_eq!(lang_of_langid(0x0422), Lang::Uk); // uk-UA
-        assert_eq!(lang_of_langid(0x0401), Lang::Ar); // ar-SA
-        assert_eq!(lang_of_langid(0x0415), Lang::Pl); // pl-PL
+    fn new_install_is_russian_and_saved_languages_remain_selected() {
+        assert_eq!(preferred_language(None), Lang::Ru);
+        assert_eq!(preferred_language(Some("en")), Lang::En);
+        assert_eq!(preferred_language(Some("ru")), Lang::Ru);
+        assert_eq!(preferred_language(Some("ja")), Lang::Ja);
+        assert_eq!(preferred_language(Some("zh-TW")), Lang::ZhTw);
+        assert_eq!(preferred_language(Some("de")), Lang::De);
     }
 
     #[test]
