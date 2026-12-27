@@ -1,12 +1,12 @@
 {
-    "version": "0.9.1",
-    "description": "Replace parts of Windows with small Rust programs: taskbar, search, file manager, Task Manager and more",
+    "version": "0.9.2",
+    "description": "Альтернативная оболочка Windows на Rust: панель задач, поиск, файловый менеджер и диспетчер задач",
     "homepage": "https://github.com/yavasilek/WinRust",
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.1/WinRust.exe",
-            "hash": "5a4507814b7af78daecd2ecaf8e43755e84f05fce94133f4b4085881d49c8b3a"
+            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.2/WinRust.exe",
+            "hash": "da3209fc14ecff314f121c25025ebcf210d00e9b6774ceb21d3eb9ad4e709228"
         }
     },
     "bin": "WinRust.exe",
