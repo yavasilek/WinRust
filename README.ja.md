@@ -2,30 +2,31 @@
 
 <h1 align="center">WinRust</h1>
 
+> Independent fork maintained by [yavasilek](https://github.com/yavasilek). Original project: [HuhDept/WinRust](https://github.com/HuhDept/WinRust), with all original contributors and MIT/Apache-2.0 licenses preserved. Downloads, issue reports and signed updates in this fork are independent of upstream. Existing upstream installations must first be migrated manually; their updater trusts a different key. The linked Discord belongs to the original project.
+
 <p align="center"><b>Windows を、もっと速く、もっと軽く。</b><br>タスク バー、エクスプローラー、ファイル検索、タスク マネージャーを Rust で再構築。ネイティブで小さく、速い。</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe をダウンロード</b></a> ·
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><b>WinRust.exe をダウンロード</b></a> ·
   <a href="#インストール">インストール</a> ·
   <a href="#インストールされるもの">インストール内容</a> ·
   <a href="#ベンチマーク">ベンチマーク</a> ·
   <a href="#コミュニティ">コミュニティ</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
+  <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> ·
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
@@ -36,7 +37,7 @@
 > [!WARNING]
 > **最初にお読みください。** WinRust は Windows 検索を無効にし、タスクバーを隠し、シェルとしてのエクスプローラーを無効にすることもできます。exe にはコード署名がないため、SmartScreen が警告を表示します。インストーラーは先に復元ポイントの作成を試みます (システムの保護が有効な場合のみ、24 時間に 1 回まで)。まず予備のマシンか VM で試してください。
 >
-> ダウンロードは [GitHub Releases](https://github.com/HuhDept/WinRust/releases) からのみ。`winrust.com` は当プロジェクトとは無関係です。
+> ダウンロードは [GitHub Releases](https://github.com/yavasilek/WinRust/releases) からのみ。`winrust.com` は当プロジェクトとは無関係です。
 
 <details>
 <summary><b>目次</b></summary>
@@ -70,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><b>元に戻せる</b><br>変更前に値を保存し、アンインストール時に復元。ボタン 1 つですべて削除できます。</td>
 <td width="33%" valign="top"><b>自分好みに</b><br>13 のスタイルと保存した外観（Liquid Glass の Oxid ドック (BETA) を含む）、自由な色、バーの位置、15 言語。</td>
-<td width="33%" valign="top"><b>コミュニティ</b><br><a href="https://discord.gg/5H4r7kBsxP">Discord</a> で英語とロシア語で質問やアイデア、設定を共有できます。</td>
+<td width="33%" valign="top"><b>コミュニティ</b><br><a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> で英語とロシア語で質問やアイデア、設定を共有できます。</td>
 </tr>
 </table>
 
@@ -89,7 +90,7 @@
 
 ## インストール
 
-1. [最新リリース](https://github.com/HuhDept/WinRust/releases/latest)から `WinRust.exe` をダウンロードします (Windows 10/11、x64)。
+1. [最新リリース](https://github.com/yavasilek/WinRust/releases/latest)から `WinRust.exe` をダウンロードします (Windows 10/11、x64)。
 2. 管理者として実行します。
 3. ウィンドウは小さなデスクトップになっていて、その上の各ウィンドウとタスクバーがそれぞれコンポーネントです。欲しいものをクリックして **インストール** を押します。WinRust が入っていないシステムでは、ディスク分析、フォト ビューアー、設定が最初から選ばれています。これらは Windows のものを何も置き換えず削除もしません。インストール済みのものをクリックすると削除の対象になります。Windows の何かを置き換えたり削除したりする前に、何が変わるかを表示して確認します。正しい順序でインストールされ、失敗またはスキップされたものがあっても他は止まらず、最後に各ウィンドウに結果が表示されます。
 
@@ -358,18 +359,18 @@ WinRust のデスクトップの空白部分を右クリックして **アイコ
 ## コミュニティ
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord" height="42"></a>
 </p>
 <p align="center">質問、サポート、アイデア、あなたのセットアップ: Discord で他のユーザーや開発者と英語・ロシア語で話せます。</p>
 
 ## スター履歴
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#yavasilek/WinRust&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="HuhDept/WinRust のスター履歴グラフ" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date">
+      <img alt="yavasilek/WinRust のスター履歴グラフ" src="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
@@ -378,8 +379,8 @@ WinRust のデスクトップの空白部分を右クリックして **アイコ
 
 <p align="center">WinRust づくりを支えてくれるすべての方に感謝します。</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust のコントリビューター">
+  <a href="https://github.com/yavasilek/WinRust/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=yavasilek/WinRust" alt="WinRust のコントリビューター">
   </a>
 </p>
 
@@ -510,5 +511,5 @@ Windows エクスプローラーのデスクトップを必要とする壁紙エ
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>Rust 製 · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">バグを報告</a> · WinRust が役に立ったらスターを</sub>
+  <sub>Rust 製 · <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> · <a href="https://github.com/yavasilek/WinRust/issues/new">バグを報告</a> · WinRust が役に立ったらスターを</sub>
 </p>

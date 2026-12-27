@@ -2,30 +2,31 @@
 
 <h1 align="center">WinRust</h1>
 
+> Independent fork maintained by [yavasilek](https://github.com/yavasilek). Original project: [HuhDept/WinRust](https://github.com/HuhDept/WinRust), with all original contributors and MIT/Apache-2.0 licenses preserved. Downloads, issue reports and signed updates in this fork are independent of upstream. Existing upstream installations must first be migrated manually; their updater trusts a different key. The linked Discord belongs to the original project.
+
 <p align="center"><b>Ihr Windows, ohne den Ballast.</b><br>Die Taskleiste, der Datei-Explorer, die Dateisuche und der Task-Manager in Rust neu geschrieben: nativ, winzig und schnell.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe herunterladen</b></a> ·
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><b>WinRust.exe herunterladen</b></a> ·
   <a href="#installation">Installation</a> ·
   <a href="#was-installiert-wird">Was drin ist</a> ·
   <a href="#benchmark">Benchmarks</a> ·
   <a href="#community">Community</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
+  <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> ·
   <a href="CODE_SIGNING.md">Code-Signier-Richtlinie</a>
 </p>
 
@@ -36,7 +37,7 @@
 > [!WARNING]
 > **Bitte zuerst lesen.** WinRust schaltet die Windows-Suche ab, blendet die Taskleiste aus und kann den Explorer als Shell abschalten. Die exe ist nicht code-signiert, daher warnt SmartScreen. Das Installationsprogramm versucht zuerst, einen Wiederherstellungspunkt anzulegen (Windows legt ihn nur bei aktivem Systemschutz an, höchstens einmal in 24 Stunden) – probieren Sie WinRust daher zuerst auf einem Ersatzrechner oder in einer VM.
 >
-> Laden Sie WinRust nur von [GitHub Releases](https://github.com/HuhDept/WinRust/releases) herunter; `winrust.com` gehört nicht zu uns.
+> Laden Sie WinRust nur von [GitHub Releases](https://github.com/yavasilek/WinRust/releases) herunter; `winrust.com` gehört nicht zu uns.
 
 > [!IMPORTANT]
 > **Hinweis zum KI-Training.** Wir erlauben Anthropic nicht, mit WinRust oder irgendetwas von uns zu trainieren. Das umfasst Code, Dokumentation, Issues, Pull Requests und Kommentare. Den vollständigen Text finden Sie in [ANTHROPIC-AI-TRAINING-REFUSAL.md](ANTHROPIC-AI-TRAINING-REFUSAL.md).
@@ -74,7 +75,7 @@
 <tr>
 <td width="33%" valign="top"><b>Umkehrbar</b><br>Jeder Wert wird vor der Änderung gespeichert und beim Deinstallieren zurückgesetzt. Ein Knopf entfernt alles.</td>
 <td width="33%" valign="top"><b>Ihres</b><br>Dreizehn Stile plus gespeicherte Designs, darunter das Liquid-Glass-Dock „Oxid“ (BETA), jede Farbe, die Leiste an jeder Kante, 15 Sprachen.</td>
-<td width="33%" valign="top"><b>Gemeinsam</b><br>Hilfe, Ideen und Setups auf Englisch und Russisch auf <a href="https://discord.gg/5H4r7kBsxP">Discord</a>.</td>
+<td width="33%" valign="top"><b>Gemeinsam</b><br>Hilfe, Ideen und Setups auf Englisch und Russisch auf <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a>.</td>
 </tr>
 </table>
 
@@ -93,7 +94,7 @@
 
 ## Installation
 
-1. Laden Sie `WinRust.exe` aus der [neuesten Version](https://github.com/HuhDept/WinRust/releases/latest) herunter (Windows 10/11, x64).
+1. Laden Sie `WinRust.exe` aus der [neuesten Version](https://github.com/yavasilek/WinRust/releases/latest) herunter (Windows 10/11, x64).
 2. Führen Sie sie als Administrator aus.
 3. Das Fenster ist ein kleiner Desktop: Jedes Fenster darauf und die Taskleiste ist eine Komponente. Klicken Sie die gewünschten an und drücken Sie **Installieren**. Auf einem System ohne WinRust sind Datenträgeranalyse, Fotoanzeige und Einstellungen bereits ausgewählt: Sie ersetzen und entfernen nichts in Windows. Klicken Sie eine installierte Komponente an, um sie zu entfernen. Bevor etwas in Windows ersetzt oder entfernt wird, sagt das Installationsprogramm, was sich ändert, und fragt nach. Komponenten werden in der richtigen Reihenfolge installiert; eine, die scheitert oder übersprungen wird, hält die anderen nicht auf, und jedes Fenster zeigt am Ende sein eigenes Ergebnis.
 
@@ -360,22 +361,22 @@ Was sich geändert hat: Die Leiste folgt Fensterereignissen, statt jede Sekunde 
 ## Community
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord" height="42"></a>
 </p>
 <p align="center">Fragen, Hilfe, Ideen und Ihre Setups: chatten Sie mit anderen Benutzern und dem Entwickler, auf Englisch und Russisch.</p>
 
-- **Bug gefunden oder Feature gewünscht?** [Issue eröffnen](https://github.com/HuhDept/WinRust/issues/new). Nennen Sie Ihre Windows-Version und welche Plugins installiert sind; wenn das Installationsprogramm beteiligt ist, hängen Sie das Ende von `%ProgramData%\plugin-launcher\install.log` an. Englisch oder Russisch sind beide willkommen.
+- **Bug gefunden oder Feature gewünscht?** [Issue eröffnen](https://github.com/yavasilek/WinRust/issues/new). Nennen Sie Ihre Windows-Version und welche Plugins installiert sind; wenn das Installationsprogramm beteiligt ist, hängen Sie das Ende von `%ProgramData%\plugin-launcher\install.log` an. Englisch oder Russisch sind beide willkommen.
 - **Pull Requests sind willkommen.** Eine Korrektur oder ein Feature pro PR, gebaut und getestet (`cargo test --workspace`). Große PRs, die viele Änderungen mischen, sind schwer zu prüfen und werden geschlossen.
 - **Übersetzungen** liegen im Code: die Makros `t!` / `tf!` in `common/`. Eine neue Sprache heißt, sie dort und bei jedem Text hinzuzufügen.
 
 ## Star-Verlauf
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#yavasilek/WinRust&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="Star-Verlauf-Diagramm für HuhDept/WinRust" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date">
+      <img alt="Star-Verlauf-Diagramm für yavasilek/WinRust" src="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
@@ -384,8 +385,8 @@ Was sich geändert hat: Die Leiste folgt Fensterereignissen, statt jede Sekunde 
 
 <p align="center">Danke an alle, die WinRust mitbauen.</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="Mitwirkende von WinRust">
+  <a href="https://github.com/yavasilek/WinRust/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=yavasilek/WinRust" alt="Mitwirkende von WinRust">
   </a>
 </p>
 
@@ -523,5 +524,5 @@ Lizenziert unter [MIT](LICENSE-MIT) oder [Apache-2.0](LICENSE-APACHE) nach Ihrer
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>Mit Rust gebaut · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">Bug melden</a> · Geben Sie dem Repo einen Stern, wenn WinRust Ihnen hilft</sub>
+  <sub>Mit Rust gebaut · <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> · <a href="https://github.com/yavasilek/WinRust/issues/new">Bug melden</a> · Geben Sie dem Repo einen Stern, wenn WinRust Ihnen hilft</sub>
 </p>

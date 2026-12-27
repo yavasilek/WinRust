@@ -53,7 +53,7 @@ if (-not [Environment]::Is64BitOperatingSystem -or [Environment]::OSVersion.Vers
     Fail 'View Bar Spotify needs 64-bit Windows 10 version 2004 or later, or Windows 11.'
 }
 if (-not (Test-Path "$programs\rs-search\rs-launcher.exe")) {
-    Fail 'WinRust was not found. Install it first: https://github.com/HuhDept/WinRust'
+    Fail 'WinRust was not found. Install it first: https://github.com/yavasilek/WinRust'
 }
 
 # everything is ready before the running widget closes: a failed build changes nothing

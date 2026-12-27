@@ -62,14 +62,14 @@ pub fn combo(s: &str) -> Option<(u32, u32)> {
 // ---------- the store ----------
 
 /// Where the store reads the catalog and the mod files: the repository's `mods/` folder on main.
-pub const STORE: &str = "https://raw.githubusercontent.com/HuhDept/WinRust/main/mods/";
-pub const HOWTO: &str = "https://github.com/HuhDept/WinRust/blob/main/mods/README.md";
+pub const STORE: &str = "https://raw.githubusercontent.com/yavasilek/WinRust/main/mods/";
+pub const HOWTO: &str = "https://github.com/yavasilek/WinRust/blob/main/mods/README.md";
 
 /// Where the app store reads its index: the repository's `store/` folder on main.
-pub const STORE_APPS: &str = "https://raw.githubusercontent.com/HuhDept/WinRust/main/store/";
+pub const STORE_APPS: &str = "https://raw.githubusercontent.com/yavasilek/WinRust/main/store/";
 
 /// Remote deny list for the store (blocked commit/hash pairs).
-pub const DENY_LIST: &str = "https://raw.githubusercontent.com/HuhDept/WinRust/main/store/deny.txt";
+pub const DENY_LIST: &str = "https://raw.githubusercontent.com/yavasilek/WinRust/main/store/deny.txt";
 
 /// The app store's index (approved projects), downloaded on demand.
 pub fn store_apps_catalog() -> Option<Vec<crate::store::IndexEntry>> {

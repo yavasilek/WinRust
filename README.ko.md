@@ -2,30 +2,31 @@
 
 <h1 align="center">WinRust</h1>
 
+> Independent fork maintained by [yavasilek](https://github.com/yavasilek). Original project: [HuhDept/WinRust](https://github.com/HuhDept/WinRust), with all original contributors and MIT/Apache-2.0 licenses preserved. Downloads, issue reports and signed updates in this fork are independent of upstream. Existing upstream installations must first be migrated manually; their updater trusts a different key. The linked Discord belongs to the original project.
+
 <p align="center"><b>Windows를 더 가볍게.</b><br>작업 표시줄, 파일 탐색기, 파일 검색, 작업 관리자를 Rust로 다시 만들었습니다. Windows 네이티브 방식으로 작고 빠르게 동작합니다.</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>WinRust.exe 다운로드</b></a> ·
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><b>WinRust.exe 다운로드</b></a> ·
   <a href="#설치">설치</a> ·
   <a href="#설치되는-구성-요소">설치되는 구성 요소</a> ·
   <a href="#벤치마크">벤치마크</a> ·
   <a href="#커뮤니티">커뮤니티</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
+  <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> ·
   <a href="CODE_SIGNING.md">Code signing policy</a>
 </p>
 
@@ -36,7 +37,7 @@
 > [!WARNING]
 > **먼저 확인하세요.** WinRust는 Windows Search를 끄고 작업 표시줄을 숨기며, 파일 탐색기를 셸에서 제외할 수 있습니다. 실행 파일은 코드 서명되지 않아 SmartScreen 경고가 표시될 수 있습니다. 설치 프로그램은 먼저 복원 지점 생성을 시도하지만(시스템 보호가 켜져 있을 때만, 24시간에 최대 한 번), 먼저 테스트용 PC나 가상 머신에서 사용해 보세요.
 >
-> [GitHub Releases](https://github.com/HuhDept/WinRust/releases)에서만 다운로드하세요. `winrust.com`은 공식 사이트가 아닙니다.
+> [GitHub Releases](https://github.com/yavasilek/WinRust/releases)에서만 다운로드하세요. `winrust.com`은 공식 사이트가 아닙니다.
 
 <details>
 <summary><b>목차</b></summary>
@@ -70,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><b>되돌릴 수 있음</b><br>변경 전에 기존 값을 저장하고 제거 시 복원합니다. 버튼 한 번으로 모두 제거됩니다.</td>
 <td width="33%" valign="top"><b>내 취향대로</b><br>Liquid Glass Oxid 도크(BETA)를 포함한 13가지 스타일과 저장한 외관, 자유로운 색상, 화면 가장자리 어디에나 두는 작업 표시줄, 14개 언어.</td>
-<td width="33%" valign="top"><b>함께</b><br><a href="https://discord.gg/5H4r7kBsxP">Discord</a>에서 영어와 러시아어로 도움, 아이디어, 설정을 나눌 수 있습니다.</td>
+<td width="33%" valign="top"><b>함께</b><br><a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a>에서 영어와 러시아어로 도움, 아이디어, 설정을 나눌 수 있습니다.</td>
 </tr>
 </table>
 
@@ -89,7 +90,7 @@
 
 ## 설치
 
-1. [최신 릴리스](https://github.com/HuhDept/WinRust/releases/latest)에서 `WinRust.exe`를 다운로드합니다 (Windows 10/11, x64).
+1. [최신 릴리스](https://github.com/yavasilek/WinRust/releases/latest)에서 `WinRust.exe`를 다운로드합니다 (Windows 10/11, x64).
 2. 관리자 권한으로 실행합니다.
 3. 창은 작은 바탕 화면이며, 그 위의 각 창과 작업 표시줄이 하나의 구성 요소입니다. 원하는 것을 클릭하고 **설치**를 누릅니다. WinRust가 없는 시스템에서는 디스크 분석, 사진 뷰어, 설정이 미리 선택되어 있으며, 이들은 Windows의 어떤 것도 대체하거나 제거하지 않습니다. 설치된 구성 요소를 클릭하면 제거 대상으로 선택됩니다. Windows의 무언가를 대체하거나 제거하기 전에 무엇이 바뀌는지 알려 주고 확인을 받습니다. 구성 요소는 올바른 순서로 설치되며, 하나가 실패하거나 건너뛰어도 나머지 설치는 계속됩니다. 마지막에 각 창에 결과가 표시됩니다.
 
@@ -358,22 +359,22 @@ Windows 테마를 따라가려면 **Bar settings → Saved looks → Follow Wind
 ## 커뮤니티
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord" height="42"></a>
 </p>
 <p align="center">질문, 도움, 아이디어, 설정을 공유하고 사용자 및 개발자와 영어 또는 러시아어로 대화할 수 있습니다.</p>
 
-- **버그를 발견했거나 기능을 제안하고 싶으신가요?** [이슈를 등록하세요](https://github.com/HuhDept/WinRust/issues/new). Windows 버전과 설치된 플러그인을 적어 주세요. 설치 프로그램 문제라면 `%ProgramData%\plugin-launcher\install.log`의 마지막 부분도 첨부해 주세요. 영어와 러시아어로 작성할 수 있습니다.
+- **버그를 발견했거나 기능을 제안하고 싶으신가요?** [이슈를 등록하세요](https://github.com/yavasilek/WinRust/issues/new). Windows 버전과 설치된 플러그인을 적어 주세요. 설치 프로그램 문제라면 `%ProgramData%\plugin-launcher\install.log`의 마지막 부분도 첨부해 주세요. 영어와 러시아어로 작성할 수 있습니다.
 - **풀 리퀘스트를 환영합니다.** PR 하나에 수정 또는 기능 하나만 포함하고 빌드와 테스트(`cargo test --workspace`)를 통과시켜 주세요. 여러 변경이 섞인 큰 PR은 검토하기 어려워 닫힐 수 있습니다.
 - **번역**은 코드의 `common/`에 있는 `t!` / `tf!` 매크로로 관리합니다. 새 언어를 추가하려면 해당 매크로와 모든 문자열에 언어를 추가해야 합니다.
 
 ## 스타 히스토리
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#yavasilek/WinRust&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="HuhDept/WinRust 스타 히스토리 차트" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date">
+      <img alt="yavasilek/WinRust 스타 히스토리 차트" src="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
@@ -382,8 +383,8 @@ Windows 테마를 따라가려면 **Bar settings → Saved looks → Follow Wind
 
 <p align="center">WinRust를 함께 만들어 주는 모든 분께 감사합니다.</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust 기여자">
+  <a href="https://github.com/yavasilek/WinRust/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=yavasilek/WinRust" alt="WinRust 기여자">
   </a>
 </p>
 
@@ -514,5 +515,5 @@ WinRust 작업 표시줄과 도구는 유지하면서 Windows가 바탕 화면 �
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>Rust로 제작 · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">버그 신고</a> · WinRust가 도움이 되었다면 스타를 눌러 주세요</sub>
+  <sub>Rust로 제작 · <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> · <a href="https://github.com/yavasilek/WinRust/issues/new">버그 신고</a> · WinRust가 도움이 되었다면 스타를 눌러 주세요</sub>
 </p>

@@ -5,7 +5,7 @@ workarounds that users can apply today. Each entry links the upstream issue for 
 
 ## Microsoft Pinyin candidate window does not show on Windows 10 after replacing Explorer
 
-Related issue: [#1120](https://github.com/HuhDept/WinRust/issues/1120) (open).
+Related upstream issue: [#1120](https://github.com/HuhDept/WinRust/issues/1120) (open).
 
 ### Affected setup
 

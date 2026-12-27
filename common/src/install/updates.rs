@@ -3,7 +3,7 @@ use super::write_update_state;
 use crate::{t, tf};
 
 /// Official signed releases base URL.
-pub const RELEASE_BASE: &str = "https://github.com/HuhDept/WinRust/releases";
+pub const RELEASE_BASE: &str = "https://github.com/yavasilek/WinRust/releases";
 
 /// Releases carry x64 exes only. A build for another CPU must not take them: the updater would replace its native programs
 /// with emulated ones. Such a build is updated by building a newer one and running it.

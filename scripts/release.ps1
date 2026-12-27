@@ -41,16 +41,21 @@ if ($Notes) {
     # through a file: Windows PowerShell mangles double quotes inside a multi-line argument to a native exe
     $nf = Join-Path $env:TEMP "winrust-notes-$Version.md"
     [IO.File]::WriteAllText($nf, $Notes, (New-Object Text.UTF8Encoding $false))
-    gh release create $Version @assets --repo HuhDept/WinRust --title "WinRust $Version" --notes-file $nf
+    gh release create $Version @assets --repo yavasilek/WinRust --title "WinRust $Version" --notes-file $nf
     Remove-Item $nf
 }
-else { gh release create $Version @assets --repo HuhDept/WinRust --title "WinRust $Version" --generate-notes }
+else { gh release create $Version @assets --repo yavasilek/WinRust --title "WinRust $Version" --generate-notes }
 if ($LASTEXITCODE) { throw "gh release create failed (the tag $Version is already pushed: rerun only this step)" }
-# Scoop bucket (bucket/winrust.json): point it at the release that now exists
+# Generate the Scoop manifest only after the installer actually exists at the fork release URL.
 $bucket = "$root\bucket\winrust.json"
-$json = [IO.File]::ReadAllText($bucket)
-$json = $json -replace '"version": "[^"]*"', "`"version`": `"$($Version.TrimStart('v'))`""
-$json = $json -replace '/download/v[^/]+/', "/download/$Version/"
-$json = $json -replace '"hash": "[^"]*"', "`"hash`": `"$(& $sha $exe)`""
-[IO.File]::WriteAllText($bucket, $json)
+$json = [ordered]@{
+    version = $Version.TrimStart('v')
+    description = 'WinRust: independent Windows shell fork'
+    homepage = 'https://github.com/yavasilek/WinRust'
+    license = 'MIT|Apache-2.0'
+    architecture = @{ '64bit' = @{ url = "https://github.com/yavasilek/WinRust/releases/download/$Version/WinRust.exe"; hash = (& $sha $exe) } }
+    bin = 'WinRust.exe'
+    shortcuts = ,@('WinRust.exe', 'WinRust')
+} | ConvertTo-Json -Depth 5
+[IO.File]::WriteAllText($bucket, $json + "`n")
 & "$PSScriptRoot\publish.ps1" -Message "Scoop: $Version"

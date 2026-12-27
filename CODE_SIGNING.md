@@ -1,16 +1,8 @@
 # Code signing policy
 
-**Status:** WinRust releases are **not code-signed yet**, so Windows SmartScreen may warn about them. We intend to apply to the SignPath Foundation. If accepted, this applies to signed releases:
+**Status:** This independent fork is not Authenticode-signed. Windows SmartScreen may warn. Its update manifest is separately signed with an Ed25519 key belonging to this fork; the installer verifies this signature and SHA-256 before applying an update.
 
-> Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
-
-## Team
-
-| Role | Who |
-|---|---|
-| Committers (write access) | [Lemxy](https://github.com/Lemxy), [Gh0st2222](https://github.com/Gh0st2222), [theguy000](https://github.com/theguy000), [ValkyrieOS](https://github.com/ValkyrieOS) |
-| Reviewers (changes from non-committers) | the committers above |
-| Approvers (each signing request) | [Lemxy](https://github.com/Lemxy) |
+Original authors and original signing policy: [HuhDept/WinRust](https://github.com/HuhDept/WinRust/blob/main/CODE_SIGNING.md). The fork maintainer is [yavasilek](https://github.com/yavasilek). The upstream signing team does not approve releases of this fork.
 
 ## Privacy
 

@@ -120,13 +120,13 @@ unsafe fn click(h: HWND, hit: Option<Hit>) {
             let title = get_edit(EDIT_TITLE.load(std::sync::atomic::Ordering::Relaxed) as HWND);
             let desc = get_edit(EDIT_DESC.load(std::sync::atomic::Ordering::Relaxed) as HWND);
             if typ == 3 {
-                let _ = winrust_common::store::open_in_browser(&winrust_common::store::advisory_url("HuhDept/WinRust"));
+                let _ = winrust_common::store::open_in_browser(&winrust_common::store::advisory_url("yavasilek/WinRust"));
                 let _ = DestroyWindow(h); return;
             }
             let version = winrust_common::install::installed_version().unwrap_or_else(|| "unknown".to_string());
             let body = winrust_common::store::issue_tool_body(kind, &desc, &version, winrust_common::windows_build(), None);
             let t = if title.is_empty() { tf!("{kind}: сообщение из WinRust", "{kind} from WinRust", ar: "{kind} من WinRust", ja: "WinRust からの {kind}", pt: "{kind} da WinRust", zh: "来自 WinRust 的{kind}", cs: "{kind} z WinRust", es: "{kind} de WinRust", de: "{kind} aus WinRust", fr: "{kind} depuis WinRust", tr: "WinRust’tan {kind}", tw: "來自 WinRust 的{kind}", ko: "WinRust에서 보낸 {kind}", uk: "{kind} з WinRust", pl: "{kind} z WinRust") } else { title };
-            let url = winrust_common::store::issue_url("HuhDept/WinRust", &t, &body);
+            let url = winrust_common::store::issue_url("yavasilek/WinRust", &t, &body);
             let _ = winrust_common::store::open_in_browser(&url);
             let _ = DestroyWindow(h);
         }

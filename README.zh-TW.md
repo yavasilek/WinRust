@@ -2,30 +2,31 @@
 
 <h1 align="center">WinRust</h1>
 
+> Independent fork maintained by [yavasilek](https://github.com/yavasilek). Original project: [HuhDept/WinRust](https://github.com/HuhDept/WinRust), with all original contributors and MIT/Apache-2.0 licenses preserved. Downloads, issue reports and signed updates in this fork are independent of upstream. Existing upstream installations must first be migrated manually; their updater trusts a different key. The linked Discord belongs to the original project.
+
 <p align="center"><b>讓 Windows 更精簡，告別臃腫。</b><br>以 Rust 重寫工作列、檔案總管、檔案搜尋與工作管理員：原生、輕巧又快速。</p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/HuhDept/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
-  <a href="https://github.com/HuhDept/WinRust/releases"><img src="https://img.shields.io/github/downloads/HuhDept/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
-  <a href="https://trendshift.io/repositories/364300?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-364300"><picture><source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust&amp;theme=dark"><img src="https://trendshift.io/api/badge/trendshift/repositories/364300/daily?language=Rust" alt="WinRust | Trendshift" width="127" height="28"></picture></a>
-  <a href="https://github.com/HuhDept/WinRust/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/HuhDept/WinRust/build.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><img src="https://img.shields.io/github/v/release/yavasilek/WinRust?style=for-the-badge&logo=github&label=release&color=B7410E" alt="Latest release"></a>
+  <a href="https://github.com/yavasilek/WinRust/releases"><img src="https://img.shields.io/github/downloads/yavasilek/WinRust/total?style=for-the-badge&label=downloads&color=0078D4" alt="Downloads"></a>
+  <a href="https://github.com/yavasilek/WinRust/actions/workflows/fork-release.yml"><img src="https://img.shields.io/github/actions/workflow/status/yavasilek/WinRust/fork-release.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=build" alt="Build"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-join-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011%20x64-0078D4?style=flat-square" alt="Windows 10 | 11 x64">
   <img src="https://img.shields.io/badge/made%20with-Rust-B7410E?style=flat-square&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/no-.NET%20%C2%B7%20Electron-6E5494?style=flat-square" alt="No .NET, no Electron">
   <img src="https://img.shields.io/badge/license-MIT%20%7C%20Apache--2.0-555?style=flat-square" alt="License">
-  <a href="https://github.com/HuhDept/WinRust/stargazers"><img src="https://img.shields.io/github/stars/HuhDept/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
+  <a href="https://github.com/yavasilek/WinRust/stargazers"><img src="https://img.shields.io/github/stars/yavasilek/WinRust?style=flat-square&logo=github&color=E3B341" alt="Stars"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/releases/latest"><b>下載 WinRust.exe</b></a> ·
+  <a href="https://github.com/yavasilek/WinRust/releases/latest"><b>下載 WinRust.exe</b></a> ·
   <a href="#安裝">安裝</a> ·
   <a href="#裝了些什麼">包含內容</a> ·
   <a href="#基準測試">基準測試</a> ·
   <a href="#社群">社群</a> ·
-  <a href="https://discord.gg/5H4r7kBsxP">Discord</a> ·
+  <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> ·
   <a href="CODE_SIGNING.md">程式碼簽署政策</a>
 </p>
 
@@ -36,7 +37,7 @@
 > [!WARNING]
 > **請先讀這裡。** WinRust 會關閉 Windows 搜尋、隱藏工作列，也可以停用檔案總管外殼。exe 沒有程式碼簽名，SmartScreen 會顯示警告。安裝程式會先嘗試建立還原點（僅在開啟「系統保護」時有效，且 24 小時內最多一個），建議先在備用電腦或虛擬機器中測試。
 >
-> 請只從 [GitHub Releases](https://github.com/HuhDept/WinRust/releases) 下載；`winrust.com` 與本專案無關。
+> 請只從 [GitHub Releases](https://github.com/yavasilek/WinRust/releases) 下載；`winrust.com` 與本專案無關。
 
 <details>
 <summary><b>目錄</b></summary>
@@ -70,7 +71,7 @@
 <tr>
 <td width="33%" valign="top"><b>可逆</b><br>每項改動前都會儲存原值，解除安裝時自動還原。一個按鈕即可全部移除。</td>
 <td width="33%" valign="top"><b>隨心定製</b><br>13 種樣式和已儲存外觀，包括 Liquid Glass 的 Oxid Dock（BETA）、任意配色、工作列可放在任一邊緣、支援 15 種語言。</td>
-<td width="33%" valign="top"><b>一起參與</b><br>在 <a href="https://discord.gg/5H4r7kBsxP">Discord</a> 上用英文或俄文獲取幫助、交流想法和桌面設定。</td>
+<td width="33%" valign="top"><b>一起參與</b><br>在 <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> 上用英文或俄文獲取幫助、交流想法和桌面設定。</td>
 </tr>
 </table>
 
@@ -89,7 +90,7 @@
 
 ## 安裝
 
-1. 從[最新版本](https://github.com/HuhDept/WinRust/releases/latest)下載 `WinRust.exe`（Windows 10/11，x64）。
+1. 從[最新版本](https://github.com/yavasilek/WinRust/releases/latest)下載 `WinRust.exe`（Windows 10/11，x64）。
 2. 以系統管理員身分執行它。
 3. 選擇 **推薦**，再按一下 **安裝**：磁碟分析、相片檢視器和設定；不替換也不刪除 Windows 的任何東西。其他元件在 **自己選擇** 裡挑。分為四個區段：**外殼**（工作列和替換檔案總管）、**替換 Windows 程式**（搜尋、工作管理員、記事本、計算機等）、**不更改 Windows 的程式** 和 **Windows 清理**。勾選一開始與系統目前狀態一致：勾上想要的，取消勾選已安裝的元件即可移除。元件會按正確順序安裝；某個失敗或被跳過不會中斷其他元件，最後一頁列出每個元件的結果。
 
@@ -358,18 +359,18 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 ## 社群
 
 <p align="center">
-  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" height="42"></a>
+  <a href="https://discord.gg/5H4r7kBsxP"><img src="https://img.shields.io/badge/Discord-WinRust%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Upstream Discord" height="42"></a>
 </p>
 <p align="center">問題、想法或桌面設定：在 Discord 上用英文或俄文與其他使用者及開發者交流。</p>
 
 ## Star 趨勢
 
 <p align="center">
-  <a href="https://star-history.com/#HuhDept/WinRust&amp;Date">
+  <a href="https://star-history.com/#yavasilek/WinRust&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date&amp;theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date">
-      <img alt="HuhDept/WinRust 的 Star 趨勢圖表" src="https://api.star-history.com/svg?repos=HuhDept/WinRust&amp;type=Date" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date&amp;theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date">
+      <img alt="yavasilek/WinRust 的 Star 趨勢圖表" src="https://api.star-history.com/svg?repos=yavasilek/WinRust&amp;type=Date" width="100%">
     </picture>
   </a>
 </p>
@@ -378,8 +379,8 @@ Windows 搜尋是可選項：在精簡過的 Windows 上（例如已移除 Windo
 
 <p align="center">感謝每一位參與建設 WinRust 的人。</p>
 <p align="center">
-  <a href="https://github.com/HuhDept/WinRust/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=HuhDept/WinRust" alt="WinRust 貢獻者">
+  <a href="https://github.com/yavasilek/WinRust/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=yavasilek/WinRust" alt="WinRust 貢獻者">
   </a>
 </p>
 
@@ -514,5 +515,5 @@ WinRust 不會保留專案資料：每個專案都會附上自己的 `winrust.to
 
 <p align="center">
   <img src="assets/logo.svg" alt="" width="42"><br>
-  <sub>用 Rust 打造 · <a href="https://discord.gg/5H4r7kBsxP">Discord</a> · <a href="https://github.com/HuhDept/WinRust/issues/new">回報問題</a> · 如果 WinRust 對你有幫助，歡迎給我們一顆 Star</sub>
+  <sub>用 Rust 打造 · <a href="https://discord.gg/5H4r7kBsxP">Upstream Discord</a> · <a href="https://github.com/yavasilek/WinRust/issues/new">回報問題</a> · 如果 WinRust 對你有幫助，歡迎給我們一顆 Star</sub>
 </p>

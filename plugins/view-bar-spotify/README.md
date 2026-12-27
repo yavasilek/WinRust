@@ -1,11 +1,11 @@
 <h1 align="center">View Bar Spotify</h1>
 
-<p align="center">A now-playing widget that lives inside the <a href="https://github.com/HuhDept/WinRust">WinRust</a> taskbar.</p>
+<p align="center">A now-playing widget that lives inside the <a href="https://github.com/yavasilek/WinRust">WinRust</a> taskbar.</p>
 
 <p align="center"><img src="docs/demo.gif" alt="The widget opening in the taskbar, showing the preview card, changing track, seeking, changing volume and switching styles"></p>
 
 > [!IMPORTANT]
-> This is a mod for WinRust, not a standalone app. **[WinRust](https://github.com/HuhDept/WinRust) must be installed.**
+> This is a mod for WinRust, not a standalone app. **[WinRust](https://github.com/yavasilek/WinRust) must be installed.**
 
 ## Features
 
@@ -26,7 +26,7 @@
 
 ## Requirements
 
-- [WinRust](https://github.com/HuhDept/WinRust) with **topbar** and **rust-search**. The 3D backdrop also needs **rust-explorer**, which provides the WinRust desktop.
+- [WinRust](https://github.com/yavasilek/WinRust) with **topbar** and **rust-search**. The 3D backdrop also needs **rust-explorer**, which provides the WinRust desktop.
 - Windows 11 x64. Windows 10 (version 2004 or later) should work but is untested.
 
 ## Install
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
 
 ## Credits
 
-- **[WinRust](https://github.com/HuhDept/WinRust)** by [HuhDept](https://github.com/HuhDept) and its contributors: the taskbar and mod system this project depends on, and the source of the color palettes used to match the bar.
+- **[Original WinRust](https://github.com/HuhDept/WinRust)** by [HuhDept](https://github.com/HuhDept) and its contributors: the taskbar and mod system this project depends on, and the source of the color palettes used to match the bar.
 - **View Bar Spotify** by [jefimdev](https://github.com/jefimdev).
 
 This is an independent project, not affiliated with or endorsed by WinRust or Spotify. Spotify is a trademark of Spotify AB. The tracks and artwork in the images are fictional.

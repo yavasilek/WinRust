@@ -1,0 +1,82 @@
+name: Fork release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag (must equal v + Cargo.toml package version)'
+        required: true
+        default: v0.9.1
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: fork-release
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'yavasilek/WinRust' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check release version
+        shell: pwsh
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          $v = [regex]::Match((Get-Content Cargo.toml -Raw),'(?m)^version = "([^"]+)"').Groups[1].Value
+          if ($env:VERSION -notmatch '^v\d+\.\d+\.\d+$' -or $env:VERSION -ne "v$v") { throw "Tag must equal v$v" }
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            plugins/rust-search
+      - name: Check source rules
+        run: |
+          python -X utf8 scripts/check-adr-lines.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -X utf8 scripts/check-zh-tw.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Build all components
+        run: powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
+      - name: Test localized WinTools shortcuts
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test-wintools-links.ps1
+      - name: Clippy and tests
+        run: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fork-installer-x64
+          path: target/release/plugin-launcher.exe
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.repository == 'yavasilek/WinRust' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fork-installer-x64
+          path: release-assets
+      - name: Sign and verify release
+        env:
+          VERSION: ${{ inputs.version }}
+          SIGNING_SEED: ${{ secrets.WINRUST_FORK_SIGNING_KEY }}
+        run: |
+          python scripts/fork-release.py release-assets
+      - name: Publish signed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "$VERSION" release-assets/WinRust.exe release-assets/manifest.txt release-assets/manifest.sig \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "WinRust $VERSION (yavasilek fork)" \
+            --notes "Independent x64 build of the yavasilek/WinRust fork. Signed update manifest; Windows Authenticode is not signed. Original project: https://github.com/HuhDept/WinRust. Test in a VM before replacing Windows shell components." --latest
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url

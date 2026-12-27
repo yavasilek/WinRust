@@ -216,7 +216,7 @@ unsafe fn click(h: HWND, hit: Option<Hit>) {
             let version = winrust_common::install::installed_version().unwrap_or_else(|| "unknown".to_string());
             let body = winrust_common::store::issue_tool_body("Bug", "", &version, winrust_common::windows_build(), None);
             let title = t!("Проблема из магазина модов WinRust", "Issue from WinRust store", ar: "مشكلة من متجر WinRust", ja: "WinRust MOD ストアからの報告", pt: "Problema da loja de mods da WinRust", zh: "来自 WinRust 模组商店的问题", cs: "Problém z obchodu s mody WinRust", es: "Problema de la tienda de mods de WinRust", de: "Problem aus dem WinRust Mod-Store", fr: "Problème depuis la boutique de mods WinRust", tr: "WinRust mod mağazasından sorun", tw: "來自 WinRust 模組商店的問題", ko: "WinRust 모드 스토어에서 보낸 문제", uk: "Проблема з магазину модів WinRust", pl: "Zgłoszenie ze sklepu WinRust");
-            let url = winrust_common::store::issue_url("HuhDept/WinRust", title, &body);
+            let url = winrust_common::store::issue_url("yavasilek/WinRust", title, &body);
             let _ = winrust_common::store::open_in_browser(&url);
         }
         _ => return,
