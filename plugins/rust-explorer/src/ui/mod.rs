@@ -140,7 +140,7 @@ pub(crate) fn search_scope() -> crate::finding::SearchScope { SEARCH_SCOPE.get()
 pub(crate) fn set_search_scope(s: crate::finding::SearchScope) { SEARCH_SCOPE.set(s); }
 
 pub(crate) unsafe fn scope_chip_metrics(chrome: HWND, dir: &Path) -> Option<(String, i32)> {
-    if !(asking() || searching() && !recent()) { return None; }
+    if !crate::edits::show_search_scope() { return None; }
     let label = crate::finding::scope_chip_label(search_scope(), dir);
     let dc = GetDC(chrome);
     if dc.is_null() { return None; }
@@ -218,9 +218,9 @@ pub fn init_scale() {
 
 pub fn set_dpi(dpi: u32) {
     if dpi != 0 {
+        if (SCALE.get() * 96.0).round() as u32 != dpi { DPI_GEN.set(DPI_GEN.get().wrapping_add(1)); } // only a real change bumps (#3837)
         SCALE.set(dpi as f32 / 96.0);
         NEW_W.set(0);
-        DPI_GEN.set(DPI_GEN.get().wrapping_add(1));
     }
 }
 

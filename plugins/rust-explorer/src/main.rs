@@ -39,7 +39,7 @@ mod copy_conflicts;
 mod task_dialog; mod checksum; // "SHA-256 checksum" of a file, compared with the one on the clipboard
 mod power; // the desktop's Alt+F4: shut down, restart, sleep, sign out
 mod ui; // the look: palette, painted tabs / toolbar / address pill / status line, dark theme
-mod pins; mod jump_list; mod labels; // jump_list: the pins in the taskbar's menu (#3238); labels: colour labels of folders, the "Favorites" of the left pane (#2191)
+mod pins; mod jump_list; mod labels; mod start_pins; // jump_list: the pins in the taskbar's menu (#3238); labels: colour labels of folders, the "Favorites" of the left pane (#2191); start_pins: WinRust Start pins shared with topbar
 mod explorer_pins; // Windows Explorer's pinned Quick access folders, imported on first run (#1109)
 mod recycle; // rust-explorer --bin: the Recycle Bin window (restore, delete, empty) without Explorer
 mod desk_arrow; mod desk_icons; // high-DPI shell icons (SHIL_EXTRALARGE / SHIL_JUMBO) and drag ghost bitmaps; also the shortcut arrow
@@ -145,7 +145,7 @@ fn main() {
     unsafe {
         // DPI awareness is declared in the manifest. The screen DPI is just the startup default.
         ui::init_scale();
-        ui::gdiplus_start(); ownstyle::load(); icons_only::reload();
+        ui::gdiplus_start(); ownstyle::load(); icons_only::reload(); desk_arrow::reload();
         ui::dark_mode();
         InitCommonControlsEx(&INITCOMMONCONTROLSEX { dwSize: size_of::<INITCOMMONCONTROLSEX>() as u32, dwICC: ICC_LISTVIEW_CLASSES });
         if bin { sh::init(); return recycle::run(); } // OLE: for dragging out
@@ -177,17 +177,18 @@ fn main() {
             ptr::null_mut()
         } else {
             // where it was last closed, maximized again if it was (#71); a first start gets the default size
-            let p = winrust_common::place::centered(ui::sc(1000), ui::sc(660));
+            let saved = saved_place();
+            let p = saved.map_or_else(|| winrust_common::place::centered(ui::sc(1000), ui::sc(660)), |(_, _, p)| p);
             let win = CreateWindowExW(0, cls.as_ptr(), ptr::null(), WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, p.x, p.y, p.w, p.h, 0 as _, 0 as _, inst, ptr::null());
             winrust_common::icons::apply_explorer(win);
-            ui::show_painted(win, || match saved_place() {
+            ui::show_painted(win, || match saved {
                 // the same API that saved it: rcNormalPosition is in work-area coordinates, which CreateWindow does not use
-                Some((max, r)) => {
+                Some((max, r, _)) => {
                     let mut wp: WINDOWPLACEMENT = std::mem::zeroed();
                     wp.length = size_of::<WINDOWPLACEMENT>() as u32;
                     wp.showCmd = if max { SW_SHOWMAXIMIZED } else { SW_SHOWNORMAL } as u32;
                     wp.rcNormalPosition = r;
-                    SetWindowPlacement(win, &wp);
+                    with_restoring_place(|| { SetWindowPlacement(win, &wp); });
                 }
                 None => { ShowWindow(win, SW_SHOWNORMAL); }
             });
