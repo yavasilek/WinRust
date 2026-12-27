@@ -1,0 +1,19 @@
+{
+    "version": "0.9.1",
+    "description": "Replace parts of Windows with small Rust programs: taskbar, search, file manager, Task Manager and more",
+    "homepage": "https://github.com/yavasilek/WinRust",
+    "license": "MIT|Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.1/WinRust.exe",
+            "hash": "5a4507814b7af78daecd2ecaf8e43755e84f05fce94133f4b4085881d49c8b3a"
+        }
+    },
+    "bin": "WinRust.exe",
+    "shortcuts": [
+        [
+            "WinRust.exe",
+            "WinRust"
+        ]
+    ]
+}
