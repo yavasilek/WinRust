@@ -1,4 +1,4 @@
-"""Package an x64 CI build and sign its manifest without running the downloaded EXE."""
+"""Package native x64 and ARM64 CI builds and sign its manifest without running the downloaded EXE."""
 import hashlib
 import os
 from pathlib import Path
@@ -22,20 +22,25 @@ def main():
     seed = bytes.fromhex(os.environ.pop('SIGNING_SEED', ''))
     if len(seed) != 32:
         raise ValueError('Missing or malformed signing secret')
-    exe = assets / 'WinRust.exe'
-    (assets / 'plugin-launcher.exe').rename(exe)
-    if exe.stat().st_size == 0:
-        raise ValueError('Empty installer')
-    # Verify PE machine type before signing (only native x64 releases are supported).
-    with exe.open('rb') as f:
-        if f.read(2) != b'MZ':
-            raise ValueError('Not a PE executable')
-        f.seek(0x3c)
-        f.seek(int.from_bytes(f.read(4), 'little'))
-        if f.read(6) != b'PE\x00\x00\x64\x86':
-            raise ValueError('Installer is not x64')
-    manifest = assets / 'manifest.txt'
-    manifest.write_bytes(f'winrust-manifest 1\nversion {version}\n{hashlib.file_digest(exe.open("rb"), "sha256").hexdigest()} WinRust.exe\n'.encode())
+    manifests = []
+    for arch, asset_name, suffix, machine in (
+        ("x64", "WinRust.exe", "", b"\x64\x86"),
+        ("arm64", "WinRust-arm64.exe", "-arm64", b"\x64\xaa"),
+    ):
+        exe = assets / asset_name
+        (assets / arch / "plugin-launcher.exe").rename(exe)
+        with exe.open("rb") as f:
+            if f.read(2) != b"MZ":
+                raise ValueError("Not a PE executable")
+            f.seek(0x3c)
+            f.seek(int.from_bytes(f.read(4), "little"))
+            if f.read(6) != b"PE\x00\x00" + machine:
+                raise ValueError(f"Incorrect PE architecture for {arch}")
+        manifest = assets / f"manifest{suffix}.txt"
+        with exe.open("rb") as f:
+            digest = hashlib.file_digest(f, "sha256").hexdigest()
+        manifest.write_bytes(f"winrust-manifest 1\nversion {version}\n{digest} {asset_name}\n".encode())
+        manifests.append((manifest, assets / f"manifest{suffix}.sig"))
     with tempfile.TemporaryDirectory() as td:
         temp = Path(td)
         key = temp / 'secret.der'
@@ -48,11 +53,12 @@ def main():
         expected = bytes.fromhex('302a300506032b6570032100' + (root / 'update-key.pub').read_text().strip())
         if pub.read_bytes() != expected:
             raise ValueError('Signing secret does not match embedded fork public key')
-        sig = temp / 'manifest.sig.bin'
-        run('openssl', 'pkeyutl', '-sign', '-rawin', '-keyform', 'DER', '-inkey', str(key), '-in', str(manifest), '-out', str(sig))
-        run('openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-keyform', 'DER', '-inkey', str(pub), '-in', str(manifest), '-sigfile', str(sig))
-        (assets / 'manifest.sig').write_text(sig.read_bytes().hex() + '\n', encoding='ascii')
-    print(f'Prepared {version}: x64 installer and verified signed manifest')
+        for manifest, destination in manifests:
+            sig = temp / 'manifest.sig.bin'
+            run('openssl', 'pkeyutl', '-sign', '-rawin', '-keyform', 'DER', '-inkey', str(key), '-in', str(manifest), '-out', str(sig))
+            run('openssl', 'pkeyutl', '-verify', '-rawin', '-pubin', '-keyform', 'DER', '-inkey', str(pub), '-in', str(manifest), '-sigfile', str(sig))
+            destination.write_text(sig.read_bytes().hex() + '\n', encoding='ascii')
+    print(f'Prepared {version}: x64 and ARM64 installers and verified signed manifests')
 
 if __name__ == '__main__':
     main()

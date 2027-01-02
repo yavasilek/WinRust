@@ -19,18 +19,18 @@ pub(crate) fn st_install() -> Result<(), String> {
 
 pub(crate) fn st_uninstall() -> Result<(), String> {
     soft("Windows Terminal", i18n::terminal::disable().map_err(|e| e.to_string()));
-    let _ = reg_del_val(r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "WinRustWallpaper");
+    soft("WinRustWallpaper", reg_del_val(r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "WinRustWallpaper"));
     let removed = tool_remove("rust-settings"); // also ends the night-light helper (same exe)
     // what the night-light switch left for the user: its autostart value and its setting
-    let _ = reg_del_val(r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "WinRustNightLight");
-    let _ = reg_del_tree(r"HKCU\Software\WinRust\NightLight");
+    soft("WinRustNightLight", reg_del_val(r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run", "WinRustNightLight"));
+    soft("NightLight", reg_del_tree(r"HKCU\Software\WinRust\NightLight"));
     i18n::adaptive_brightness::restore();
     i18n::ipv4_backup::restore();
     // right-click menu entries turned off in Settings (data "WinRust") come back; the user's own blocks stay
     let blocked = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Shell Extensions\Blocked";
     for (id, ty, data) in i18n::reg::values(blocked) {
         if id.starts_with('{') && i18n::reg::text(ty, &data).as_deref() == Some("WinRust") {
-            let _ = reg_del_val(blocked, &id);
+            soft(&id, reg_del_val(blocked, &id));
         }
     }
     removed
@@ -42,6 +42,14 @@ pub(crate) fn ks_install() -> Result<(), String> {
 
 pub(crate) fn ks_uninstall() -> Result<(), String> {
     tool_remove("rust-shortcuts")
+}
+
+pub(crate) fn ms_install() -> Result<(), String> {
+    tool_install("mod-store.exe", &ms_dir(), Some("WinRust Mod Store"))
+}
+
+pub(crate) fn ms_uninstall() -> Result<(), String> {
+    tool_remove("mod-store")
 }
 
 /// rust-explorer as a plain file manager next to the Windows taskbar (#196): nothing replaced, no topbar needed.
@@ -65,6 +73,29 @@ pub(crate) fn files_install() -> Result<(), String> {
 
 pub(crate) fn files_uninstall() -> Result<(), String> {
     tool_remove("rust-explorer-app")
+}
+
+/// topbar's screenshot and screen-recording clipper as a standalone app (#3347): nothing replaced, no topbar needed.
+/// The copy has its own name so installing or removing it never touches a running topbar.
+pub(crate) fn shot_dir() -> PathBuf {
+    program_files().join("winrust-shot")
+}
+
+pub(crate) const SHOT_EXE: &str = "rs-shot.exe";
+
+pub(crate) fn shot_install() -> Result<(), String> {
+    with_payload(&["topbar.exe"], |d| {
+        let dst = shot_dir().join(SHOT_EXE);
+        i18n::proc::kill_exe(&dst);
+        fs::create_dir_all(shot_dir()).map_err(|e| e.to_string())?;
+        put(&d.join("topbar.exe"), &dst)?;
+        soft("WinRust Screenshot", shortcut(&start_lnk("WinRust Screenshot"), &dst, "--clip"));
+        Ok(())
+    })
+}
+
+pub(crate) fn shot_uninstall() -> Result<(), String> {
+    tool_remove("winrust-shot")
 }
 
 /// Also moves an old install out of the real WizTree's folder: the shortcut then points at the new place.
@@ -99,14 +130,26 @@ pub(super) fn pv_registration() -> String {
 }
 
 pub(crate) fn pv_uninstall() -> Result<(), String> {
+    let mut errs = Vec::new();
     for e in PV_EXTS {
-        let _ = reg_del_val(&format!(r"HKLM\SOFTWARE\Classes\.{e}\OpenWithProgids"), PV_PROG);
+        if let Err(err) = reg_del_val(&format!(r"HKLM\SOFTWARE\Classes\.{e}\OpenWithProgids"), PV_PROG) {
+            errs.push(err);
+        }
     }
-    let _ = reg_del_val(r"HKLM\SOFTWARE\RegisteredApplications", PV_APP);
-    let _ = reg_del_tree(&format!(r"HKLM\SOFTWARE\Classes\{PV_PROG}"));
-    let _ = reg_del_tree(r"HKLM\SOFTWARE\Classes\Applications\photoview.exe");
-    let _ = reg_del_tree(r"HKLM\SOFTWARE\WinRust\PhotoView");
+    for res in [
+        reg_del_val(r"HKLM\SOFTWARE\RegisteredApplications", PV_APP),
+        reg_del_tree(&format!(r"HKLM\SOFTWARE\Classes\{PV_PROG}")),
+        reg_del_tree(r"HKLM\SOFTWARE\Classes\Applications\photoview.exe"),
+        reg_del_tree(r"HKLM\SOFTWARE\WinRust\PhotoView"),
+    ] {
+        if let Err(err) = res {
+            errs.push(err);
+        }
+    }
     super::assoc::notify_assoc_changed();
+    if !errs.is_empty() {
+        return Err(errs.join("; "));
+    }
     tool_remove("photoview")
 }
 

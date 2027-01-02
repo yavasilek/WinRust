@@ -65,10 +65,26 @@ impl LockedList {
         let to = dir.join(format!("{n}_{}", p.file_name().unwrap_or_default().to_string_lossy()));
         if fs::create_dir_all(&dir).is_err() || linked(&dir) || !matches!(to.try_exists(), Ok(false)) { return false; }
         // Flush the row before moving. Keep the lock until the file is in place so purge cannot prune the row.
-        fs::OpenOptions::new().append(true).create(true).open(&self.path).and_then(|mut f| {
-            writeln!(f, "{stamp}\t{}\t{}", p.display(), to.display())?;
-            f.sync_all()
-        }).is_ok() && fs::rename(p, &to).is_ok()
+        self.append_row(|f| writeln!(f, "{stamp}\t{}\t{}", p.display(), to.display())).is_ok()
+            && fs::rename(p, &to).is_ok()
+    }
+
+    fn append_row(&self, write: impl FnOnce(&mut fs::File) -> std::io::Result<()>) -> std::io::Result<()> {
+        use std::io::{Error, ErrorKind, Read, Seek, SeekFrom};
+        let mut f = fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(&self.path)?;
+        let len = f.metadata()?.len();
+        // An interrupted append can leave half a row. Joining the next row to it
+        // would move another file without a usable restore path. Leave both alone.
+        if len != 0 {
+            f.seek(SeekFrom::End(-1))?;
+            let mut last = [0];
+            f.read_exact(&mut last)?;
+            if last[0] != b'\n' { return Err(Error::from(ErrorKind::InvalidData)); }
+        }
+        // The drive lock covers the end check, the write and any rollback.
+        write(&mut f).and_then(|_| f.sync_all()).inspect_err(|_| {
+            let _ = f.set_len(len).and_then(|_| f.sync_all());
+        })
     }
 }
 
@@ -90,9 +106,8 @@ fn manifest(drive: char) -> Option<(LockedList, Vec<Row>)> {
         Ok(text) => {
             let rows = parse(&text, drive);
             // an unplugged or locked volume looks like "nothing left": saving then would forget what it holds (#2652)
-            if !rows.is_empty() {
-                if let Err(e) = fs::metadata(qroot(drive)) { eprintln!("{}: {e}", qroot(drive).display()); return None; }
-            }
+            if !rows.is_empty()
+                && let Err(e) = fs::metadata(qroot(drive)) { eprintln!("{}: {e}", qroot(drive).display()); return None; }
             Some((m, rows))
         }
         Err(e) => { eprintln!("{}: {e}", m.path.display()); None }
@@ -126,7 +141,7 @@ pub fn purge(drive: char, all: bool) {
     }
     save(&m.path, &keep);
     for d in subdirs(&qroot(drive), |_| true) { let _ = fs::remove_dir(d); } // only empty ones go
-    if freed > 0 { println!("{}", tf!("карантин очищен: освобождено {}", "quarantine emptied: {} freed", ar: "أُفرغ الحجر: حُرّرت {}", ja: "隔離を空にしました: {} を解放", pt: "quarentena esvaziada: {} liberados", zh: "隔离区已清空：释放了 {}", es: "cuarentena vaciada: {} liberados", de: "Quarantäne geleert: {} freigegeben", fr: "quarantaine vidée : {} libérés", tr: "karantina boşaltıldı: {} alan açıldı", tw: "隔離區已清空：已釋放 {}", uk: "карантин очищено: звільнено {}", pl: "opróżniono kwarantannę: zwolniono {}", human(freed))); }
+    if freed > 0 { println!("{}", trf!("rs_du.quarantine_emptied_freed", human(freed))); }
 }
 
 /// Puts quarantined items back where they were.
@@ -135,9 +150,9 @@ pub fn restore(drive: char) {
     let mut keep = vec![];
     for r in rows {
         if !r.2.exists() { continue; }
-        if r.1.exists() { println!("{}", tf!("не восстановлено (место занято): {}", "not restored (the place is taken): {}", ar: "لم يُستعَد (الموضع مشغول): {}", ja: "復元できません (場所が使われています): {}", pt: "não restaurado (o local está ocupado): {}", zh: "未恢复（原位置已被占用）：{}", es: "no restaurado (el lugar está ocupado): {}", de: "nicht wiederhergestellt (Ziel bereits belegt): {}", fr: "non restauré (l’emplacement est occupé) : {}", tr: "geri yüklenmedi (konum dolu): {}", tw: "未還原（原位置已有檔案）：{}", uk: "не відновлено (місце зайняте): {}", pl: "nie przywrócono (miejsce jest zajęte): {}", r.1.display())); keep.push(r); continue; }
+        if r.1.exists() { println!("{}", trf!("rs_du.not_restored_the_place_is", r.1.display())); keep.push(r); continue; }
         let moved = !r.2.parent().is_some_and(linked) && r.1.parent().is_some_and(|d| !linked(d) && fs::create_dir_all(d).is_ok()) && fs::rename(&r.2, &r.1).is_ok();
-        println!("{} {}", if moved { t!("восстановлено", "restored", ar: "تمت الاستعادة", ja: "復元しました", pt: "restaurado", zh: "已恢复", es: "restaurado", de: "wiederhergestellt", fr: "restauré", tr: "geri yüklendi", tw: "已還原", uk: "відновлено", pl: "przywrócono") } else { t!("ОШИБКА", "FAILED", ar: "فشل", ja: "失敗", pt: "FALHOU", zh: "失败", es: "FALLÓ", de: "FEHLER", fr: "ÉCHEC", tr: "BAŞARISIZ", tw: "失敗", uk: "ПОМИЛКА", pl: "BŁĄD") }, r.1.display());
+        println!("{} {}", if moved { tr!("rs_du.restored") } else { tr!("rs_du.failed") }, r.1.display());
         if !moved { keep.push(r); }
     }
     save(&m.path, &keep);
@@ -195,5 +210,53 @@ mod tests {
         purge(drive, true);
         assert_eq!(fs::read_to_string(mpath(drive)).unwrap(), row);
         fs::remove_file(mpath(drive)).unwrap();
+    }
+
+    #[test]
+    fn a_failed_append_rolls_back_only_the_partial_row() {
+        let dir = env::temp_dir().join(format!("rs-du-write-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("list.tsv");
+        let list = LockedList::open(path.clone()).unwrap();
+        let first = b"40\told\tstored\n";
+        fs::write(&path, first).unwrap();
+        let result = list.append_row(|f| {
+            f.write_all(b"41\tpart")?;
+            Err(std::io::ErrorKind::StorageFull.into())
+        });
+        assert_eq!(result.unwrap_err().kind(), std::io::ErrorKind::StorageFull);
+        assert_eq!(fs::read(&path).unwrap(), first);
+        drop(list);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn interrupted_record_does_not_swallow_the_next_restore_path() {
+        let dir = env::temp_dir().join(format!("rs-du-tail-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("list.tsv");
+        let src = dir.join("notes.txt");
+        let list = LockedList::open(path.clone()).unwrap();
+        let first = b"40\told\tstored\n";
+        fs::write(&src, "only copy").unwrap();
+        for tail in [b"41\tunfinished".as_slice(), b"41\tname\tpartial", b"41\t\xe2\x82"] {
+            let partial = [first.as_slice(), tail].concat();
+            fs::write(&path, &partial).unwrap();
+            assert!(!list.store(&dir, &src, 42, 1));
+            assert_eq!(fs::read(&src).unwrap(), b"only copy");
+            assert_eq!(fs::read(&path).unwrap(), partial);
+        }
+        // Once the incomplete record is repaired, a retry appends a separate row.
+        fs::write(&path, first).unwrap();
+        assert!(list.store(&dir, &src, 42, 1));
+        let text = read_list(&path).unwrap();
+        assert!(text.as_bytes().starts_with(first));
+        assert_eq!(text.lines().count(), 2);
+        let row = text.lines().nth(1).unwrap().split('\t').collect::<Vec<_>>();
+        assert_eq!(row.len(), 3);
+        assert_eq!(Path::new(row[1]), src);
+        assert_eq!(fs::read(row[2]).unwrap(), b"only copy");
+        drop(list);
+        fs::remove_dir_all(dir).unwrap();
     }
 }

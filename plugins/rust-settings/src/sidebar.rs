@@ -18,6 +18,7 @@ const FOOT: i32 = 62; // the user's strip at the bottom
 /// Top and bottom of the search pill.
 pub(super) const SEARCH: (i32, i32) = (92, 122);
 pub(super) const NAV_SEARCH: i32 = 102;
+const EM_SETCUEBANNER: u32 = 0x1501;
 
 /// What the pointer is over in the sidebar.
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -35,7 +36,8 @@ fn line_text(e: &find::Hit, list: &[Entry], pages: &[Page]) -> String {
     if e.name.is_empty() {
         title.clone()
     } else if list.iter().filter(|o| matches!(o, Entry::Item(h) if h.name == e.name)).count() > 1 {
-        format!("{} · {}", e.name, if e.section.is_empty() { title } else { &e.section })
+        let same = !e.card.is_empty() && !e.section.is_empty() && list.iter().filter(|o| matches!(o, Entry::Item(h) if h.name == e.name && h.section == e.section)).count() > 1;
+        if same { format!("{} · {} · {}", e.name, e.card, e.section) } else { format!("{} · {}", e.name, if !e.section.is_empty() { &e.section } else if !e.card.is_empty() { &e.card } else { title }) }
     } else {
         e.name.clone()
     }
@@ -51,7 +53,7 @@ fn search_placeholder_for(l: winrust_common::Lang) -> &'static str {
     match l {
         Ru => "Поиск настроек", En => "Search settings", Ja => "設定を検索", Pt => "Buscar configurações",
         Zh => "搜索设置", Cs => "Hledat v nastavení", Es => "Buscar ajustes", De => "Einstellungen suchen",
-        Fr => "Rechercher", Tr => "Ayarlarda ara", ZhTw => "搜尋設定", Ko => "설정 검색", Uk => "Пошук налаштувань", Ar => "البحث في الإعدادات", Pl => "Szukaj ustawień",
+        Fr => "Rechercher", Tr => "Ayarlarda ara", ZhTw => "搜尋設定", Ko => "설정 검색", Uk => "Пошук налаштувань", Ar => "البحث في الإعدادات", Pl => "Szukaj ustawień", Id => "Cari pengaturan", Nl => "Instellingen zoeken", It => "Cerca impostazioni", Lo => "ຄົ້ນຫາການຕັ້ງຄ່າ",
     }
 }
 
@@ -102,7 +104,7 @@ pub(super) fn at(a: &App, x: i32, y: i32, ch: i32) -> Option<Nav> {
 /// Opens line `i` of the list; a row the search found is scrolled to and marked.
 pub(super) unsafe fn open(hwnd: HWND, i: usize) {
     let Some(Entry::Item(e)) = APP.with_borrow(|a| entries(&a.pages, &a.nav_query).into_iter().nth(i)) else { return };
-    unsafe { find::open(hwnd, e.page, e.section, e.name) };
+    unsafe { find::open(hwnd, e) };
 }
 
 /// Keys of the search field: Up and Down pick a line, Enter opens the picked one, or the first; Enter and Esc end the search.
@@ -120,13 +122,18 @@ pub(super) unsafe fn key(hwnd: HWND, k: VIRTUAL_KEY) {
             InvalidateRect(hwnd, null(), 0);
             return;
         }
-        if k == VK_RETURN {
-            if let Some(i) = APP.with_borrow(|a| resolve_item(&entries(&a.pages, &a.nav_query), picked)) {
+        if k == VK_RETURN
+            && let Some(i) = APP.with_borrow(|a| resolve_item(&entries(&a.pages, &a.nav_query), picked)) {
                 open(hwnd, i);
             }
-        }
         close_search(hwnd);
     }
+}
+
+/// Whether opening or reopening Settings should auto-focus the sidebar search pill.
+#[cfg_attr(not(test), allow(dead_code))] // wired by startup/reopen auto-focus (local-15)
+pub(crate) fn should_auto_focus_search(mini_active: bool, page: Option<usize>, has_app_query: bool, modal_active: bool) -> bool {
+    !mini_active && !modal_active && !(page == Some(APPS_PAGE) && has_app_query)
 }
 
 /// Puts the cursor in the search pill.
@@ -142,6 +149,8 @@ pub(super) unsafe fn focus_search(hwnd: HWND) {
             }
             SendMessageW(ed, WM_SETFONT, font as usize, 0);
             SendMessageW(ed, EM_LIMITTEXT, 100, 0);
+            let cue = wide(search_placeholder_for(lang!()));
+            SendMessageW(ed, EM_SETCUEBANNER, 1, cue.as_ptr() as LPARAM);
             EDIT_PROC.store(SetWindowLongPtrW(ed, GWLP_WNDPROC, edit_proc as *const () as isize), std::sync::atomic::Ordering::Relaxed);
         }
         SetFocus(ed);
@@ -166,10 +175,6 @@ pub(super) unsafe fn close_search(hwnd: HWND) {
         });
         InvalidateRect(hwnd, null(), 0);
     }
-}
-
-fn user_name() -> String {
-    std::env::var("USERNAME").unwrap_or_default()
 }
 
 pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: bool, ink: &mut Ink) {
@@ -227,11 +232,11 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
             ink.body(13.5, search_placeholder_for(lang!()), search_placeholder_rect(a.dpi), t.dim, DT_LEFT);
             ink.body(12.0, "Ctrl+K", search_hint_rect(a.dpi), t.dim, DT_RIGHT);
         }
-        let user = user_name();
+        let user = winrust_common::account::display_name();
         let face = RECT { left: us.left + p(6), top: us.top + p(5), right: us.left + p(28), bottom: us.top + p(27) };
         glass::with_canvas(mem, |g| glass::fill_rounded_on(g, face, if t.square || t.themed { t.accent } else { rgb(132, 120, 226) }, 1.0, rd(22)));
         ink.bold(12.0, &user.chars().next().map_or(String::new(), |c| c.to_uppercase().to_string()), face, t.on_accent, DT_CENTER);
-        ink.body(13.5, &user, RECT { left: face.right + p(9), right: us.right - p(10), ..us }, t.fg, DT_LEFT);
+        ink.body(13.5, user, RECT { left: face.right + p(9), right: us.right - p(10), ..us }, t.fg, DT_LEFT);
 
         // the list, cut at its top and at the user's strip
         let whole = std::mem::replace(&mut ink.clip, RECT { left: 0, top: p(NAV_TOP - 4), right: p(SIDE), bottom: foot });
@@ -280,7 +285,7 @@ pub(super) unsafe fn paint(mem: HDC, a: &App, t: &Theme, ch: i32, searching: boo
             }
         }
         if list.is_empty() {
-            ink.body(13.5, t!("Ничего не найдено", "Nothing found", ar: "لم يتم العثور على شيء", ja: "見つかりませんでした", pt: "Nada encontrado", zh: "未找到结果", cs: "Nic nenalezeno", es: "Sin resultados", de: "Nichts gefunden", fr: "Aucun résultat", tr: "Sonuç yok", tw: "找不到結果", ko: "결과 없음", uk: "Нічого не знайдено", pl: "Nic nie znaleziono"), RECT { left: p(24), top: p(NAV_TOP), right: p(SIDE - 16), bottom: p(NAV_TOP + NAV_H) }, t.dim, DT_LEFT);
+            ink.body(13.5, tr!("rust_settings.nothing_found"), RECT { left: p(24), top: p(NAV_TOP), right: p(SIDE - 16), bottom: p(NAV_TOP + NAV_H) }, t.dim, DT_LEFT);
         }
         ink.clip = whole;
         RestoreDC(mem, saved);
@@ -336,7 +341,7 @@ mod tests {
 
     #[test]
     fn a_picked_line_is_scrolled_into_view_and_keys_skip_group_captions() {
-        let flat: Vec<Entry> = (0..20).map(|page| Entry::Item(find::Hit { page: page % PAGE_KEYS.len(), section: String::new(), name: String::new() })).collect();
+        let flat: Vec<Entry> = (0..20).map(|page| Entry::Item(find::Hit { page: page % PAGE_KEYS.len(), card: String::new(), section: String::new(), name: String::new() })).collect();
         assert_eq!((scroll_to(&flat, 2, 0, 700), scroll_to(&flat, 1, 500, 700)), (0, NAV_H));
         assert_eq!(scroll_to(&flat, 19, 0, 500), max_scroll(&flat, 500));
 
@@ -425,5 +430,22 @@ mod tests {
             }
             DeleteDC(dc);
         }
+    }
+
+    #[test]
+    fn auto_focus_search_guard_covers_full_mini_apps_and_page_navigation() {
+        // Full mode overview and direct page navigation auto-focus sidebar search.
+        assert!(should_auto_focus_search(false, None, false, false));
+        assert!(should_auto_focus_search(false, Some(0), false, false));
+        assert!(should_auto_focus_search(false, Some(NET_PAGE), false, false));
+        assert!(should_auto_focus_search(false, Some(APPS_PAGE), false, false));
+        // Mini mode never auto-focuses sidebar search.
+        assert!(!should_auto_focus_search(true, None, false, false));
+        assert!(!should_auto_focus_search(true, Some(0), false, false));
+        // Apps with an explicit app_query keeps focus on APP_SEARCH.
+        assert!(!should_auto_focus_search(false, Some(APPS_PAGE), true, false));
+        // Active prompts, pickers, or modal states skip auto-focus.
+        assert!(!should_auto_focus_search(false, None, false, true));
+        assert!(!should_auto_focus_search(false, Some(BT_PAGE), false, true));
     }
 }

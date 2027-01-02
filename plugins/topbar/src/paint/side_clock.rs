@@ -42,6 +42,9 @@ pub(crate) fn vert_clock_height(has_week: bool, font_pct: i32) -> i32 {
 pub(crate) fn vert_clock_h() -> i32 {
     let has_week = unsafe { settings::clock_format::week(&display_now()).is_some() };
     let pct = match opt(Opt::FontPct) { 0 => 100, p => p as i32 };
+    if winrust_common::style::caelestia() {
+        return sc(58); // calendar icon over hours over minutes
+    }
     if settings::clock_format::one_line() && !side_titles() {
         return unsafe { super::side_clock_rot::rot_clock_h() };
     }
@@ -87,9 +90,8 @@ fn four_digit_year_span(s: &str) -> Option<(usize, usize)> {
     for (i, c) in s.char_indices() {
         if c.is_ascii_digit() {
             run = Some(match run { Some((a, _)) => (a, i + 1), None => (i, i + 1) });
-        } else if let Some((a, b)) = run.take() {
-            if b - a == 4 { return Some((a, b)); }
-        }
+        } else if let Some((a, b)) = run.take()
+            && b - a == 4 { return Some((a, b)); }
     }
     run.filter(|&(a, b)| b - a == 4)
 }
@@ -133,7 +135,7 @@ pub(crate) fn tighten_time_meridiem(s: &str) -> Option<String> {
 pub(crate) fn compact_fallbacks(s: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut push = |cand: Option<String>| {
-        if let Some(c) = cand { if !c.is_empty() && c != s && !out.contains(&c) { out.push(c); } }
+        if let Some(c) = cand && !c.is_empty() && c != s && !out.contains(&c) { out.push(c); }
     };
     let collapsed = collapse_date_spaces(s);
     push(collapsed.clone());
