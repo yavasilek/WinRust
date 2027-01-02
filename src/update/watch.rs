@@ -122,7 +122,7 @@ pub(crate) fn autoupdate_watch() -> Result<String, String> {
             return Ok(String::new());
         }
     }
-    // Default matches upstream behavior: silent background apply when Auto-update is on.
+    // Silent background apply only after the user explicitly disables notify-only.
     let r = autoupdate(None);
     if r.is_ok() && !i18n::install::stale_components(&i18n::install::installed_components()).is_empty() {
         remind(&tracked_version(), None); // programs still run their old copy until they are restarted

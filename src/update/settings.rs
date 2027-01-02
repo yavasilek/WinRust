@@ -99,7 +99,7 @@ pub(crate) fn updater_sync() {
     }
 }
 
-/// Switches between silent auto-install (default) and notify-only (popup with Not now / Update now).
+/// Switches between silent auto-install (opt-in) and notify-only (popup with Not now / Update now).
 pub(crate) fn set_notify_only(on: bool) -> Result<String, String> {
     run("reg", &["add", ARP, "/v", "AutoUpdateNotifyOnly", "/t", "REG_DWORD", "/d", if on { "1" } else { "0" }, "/f"])?;
     let msg = if on {

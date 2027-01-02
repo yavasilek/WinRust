@@ -139,9 +139,13 @@ pub fn autoupdate_enabled() -> bool {
 }
 
 /// Whether the background watcher should only notify (ask before installing) instead of silently installing updates.
-/// Defaults to `false` so existing `Auto-update` behavior stays unchanged unless the user explicitly enables notify-only.
+/// The fork asks before installing unless the user explicitly opted into silent updates.
+pub const fn notify_only_enabled_for(saved: Option<u32>) -> bool {
+    !matches!(saved, Some(0))
+}
+
 pub fn notify_only_enabled() -> bool {
-    crate::reg::get_dword(ARP_KEY, "AutoUpdateNotifyOnly") == Some(1)
+    notify_only_enabled_for(crate::reg::get_dword(ARP_KEY, "AutoUpdateNotifyOnly"))
 }
 
 /// `%ProgramData%\WinRust\update-state.txt` (world-readable status written by `WinRust.exe autoupdate`).
@@ -420,6 +424,14 @@ mod tests {
         // A later invalid latest= line clears an earlier valid one.
         let (_, latest, _) = parse_update_state("latest=v0.9.0\nlatest=v9.9.9 --lang=en\n");
         assert_eq!(latest, None);
+    }
+
+    #[test]
+    fn stable_updates_ask_by_default_and_preserve_explicit_choice() {
+        assert!(notify_only_enabled_for(None));
+        assert!(notify_only_enabled_for(Some(1)));
+        assert!(notify_only_enabled_for(Some(99)));
+        assert!(!notify_only_enabled_for(Some(0)));
     }
 
     #[test]
