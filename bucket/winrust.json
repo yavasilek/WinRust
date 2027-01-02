@@ -1,12 +1,16 @@
 {
-    "version": "0.9.2",
+    "version": "0.9.3",
     "description": "Альтернативная оболочка Windows на Rust: панель задач, поиск, файловый менеджер и диспетчер задач",
     "homepage": "https://github.com/yavasilek/WinRust",
     "license": "MIT|Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.2/WinRust.exe",
-            "hash": "da3209fc14ecff314f121c25025ebcf210d00e9b6774ceb21d3eb9ad4e709228"
+            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.3/WinRust.exe",
+            "hash": "2b6d3c83f751708225dbb419250e99057b312387932957d49e6dbf80c27eed90"
+        },
+        "arm64": {
+            "url": "https://github.com/yavasilek/WinRust/releases/download/v0.9.3/WinRust-arm64.exe#/WinRust.exe",
+            "hash": "3936bd173871d6734cbcbb70d113ba3af8f97cb78172b32ba83677f1a01df738"
         }
     },
     "bin": "WinRust.exe",
