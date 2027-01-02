@@ -7,7 +7,7 @@
 use super::*;
 use crate::ui::{sc, ui_face};
 use std::sync::Mutex;
-use winrust_common::{style, t};
+use winrust_common::{style, tr, trf};
 use windows_sys::Win32::Graphics::Gdi::*;
 
 /// The title bar height: the label font plus its padding, so the tab text never clips (a fixed 30 DIP cut taller UI fonts).
@@ -24,6 +24,7 @@ const PLUS_TRAILING_GAP: i32 = PLUS_W;
 const RENAME_PAD: i32 = 10; // horizontal text inset in the inline sheet-name box, DIP
 const RENAME_RADIUS: i32 = 8; // corner radius of the inline sheet-name box, DIP
 const MAX_SHEETS: usize = 32; // a sane cap per fence, like the pins'
+const MAX_ITEMS: usize = 512; // per sheet
 const FILE: &str = "fences.txt";
 const WM_RENAME_TAB: u32 = crate::wm::WM_FENCE_RENAME; // the menu's "Rename this sheet": open the inline name box
 const WM_EDIT_KILL: u32 = crate::wm::WM_FENCE_EDIT_KILL; // the name box lost the focus: commit on the next message-loop turn
@@ -127,12 +128,11 @@ pub(super) fn start_hang_watchdog(chrome: isize) {
 pub(crate) fn trace(msg: &str) {
     let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
     let line = format!("{ms} {msg}\n");
-    if let Some(dir) = env::var_os("APPDATA") {
-        if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(PathBuf::from(dir).join(r"WinRust\fence-trace.log")) {
+    if let Some(dir) = env::var_os("APPDATA")
+        && let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(PathBuf::from(dir).join(r"WinRust\fence-trace.log")) {
             use std::io::Write as _;
             let _ = f.write_all(line.as_bytes());
         }
-    }
 }
 // a title-bar move or an edge resize in progress: (fence window, mode, start point, start rect)
 static TRACK: Mutex<Option<(isize, u8, i32, i32, i32, i32, i32)>> = Mutex::new(None); // mode 0 move, 1 size
@@ -158,7 +158,7 @@ pub(crate) struct SheetDrag {
 static SHEET_DRAG: Mutex<Option<SheetDrag>> = Mutex::new(None);
 
 /// A left press on a selected item of an items sheet. It stays a click until the pointer passes the drag threshold;
-/// then the whole selection can be dragged off all fences and dropped on the bare desktop to release its membership.
+/// then the whole selection can be dragged to another fence or tab, or to the bare desktop to release its membership.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct ItemDrag {
     fence: usize,
@@ -187,7 +187,9 @@ mod import;
 mod import_cli;
 mod selection;
 mod lifecycle;
+mod fence_opacity;
 mod layout;
+mod snap;
 mod mirror;
 mod surface;
 mod painting;
@@ -198,6 +200,7 @@ mod rename;
 mod commands;
 mod drag;
 mod item_drag;
+mod item_move;
 mod window;
 mod drop_choice;
 mod ole_drop;
@@ -208,7 +211,9 @@ pub(crate) use import::*;
 pub(crate) use import_cli::*;
 pub(crate) use selection::*;
 pub(crate) use lifecycle::*;
+pub(crate) use fence_opacity::*;
 pub(crate) use layout::*;
+pub(crate) use snap::*;
 pub(crate) use mirror::*;
 pub(crate) use surface::*;
 pub(crate) use painting::*;
@@ -218,6 +223,7 @@ pub(crate) use rename::*;
 pub(crate) use commands::*;
 pub(crate) use drag::*;
 pub(crate) use item_drag::*;
+pub(crate) use item_move::*;
 pub(crate) use window::*;
 pub(crate) use drop_choice::*;
 pub(crate) use ole_drop::*;

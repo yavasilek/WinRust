@@ -143,6 +143,7 @@ thread_local! {
     pub(crate) static HDR_H: Cell<i32> = const { Cell::new(0) }; // height of a system group heading band, learned from the layout
     pub(crate) static LABEL_KEY: Cell<(i32, i32)> = const { Cell::new((0, 0)) }; // (thumb_cell_w, line_h) of cached labels
     pub(crate) static FONTS: Cell<(isize, isize)> = const { Cell::new((0, 0)) }; // (name, details) fonts of the list rows
+    pub(crate) static FONT_NAME_UL: Cell<isize> = const { Cell::new(0) }; // underlined name font for single-click hover/link mode
     pub(crate) static EDIT_ROW: Cell<isize> = const { Cell::new(-1) }; // row currently being renamed inline
     pub(crate) static EDIT_RECT: Cell<RECT> = const { Cell::new(RECT { left: 0, top: 0, right: 0, bottom: 0 }) }; // clamped rect for the rename EDIT control
 }
@@ -175,21 +176,22 @@ pub(crate) fn has_invalid_name_chars(name: &str) -> bool {
     name.chars().any(|c| c.is_control() || matches!(c, '\\' | '/' | ':' | '*' | '?' | '"' | '<' | '>' | '|'))
 }
 
-/// Preselect only the name stem of the label being renamed; the list view sets its own selection after
-/// LVN_BEGINLABELEDIT returns, so post EM_SETSEL instead of sending it now (#682).
-pub(crate) unsafe fn select_rename_stem(edit: HWND, is_dir: bool, name: &str) {
-    PostMessageW(edit, EM_SETSEL, 0, stem_utf16_len(name, is_dir) as isize);
+/// Pure: the complete real name and UTF-16 stem length to put in a rename box. Hidden extensions stay display-only:
+/// the edit control always carries the real extension and selects only the stem (#4257).
+pub(crate) fn rename_box(name: &str, is_dir: bool) -> (String, usize) {
+    let full = crate::hide_ext::rename_label(name);
+    let stem = stem_utf16_len(&full, is_dir);
+    (full, stem)
 }
 
 /// Aligns and styles the native SysListView32 rename EDIT control to match list_draw's custom row layout.
 pub unsafe fn begin_rename(list: HWND, edit: HWND, item: usize, is_dir: bool, name: &str) {
     let (drives, thumbs) = ST.with(|c| c.try_borrow().map_or((false, true), |s| (this_pc(&s.dir) && !searching(), s.thumbs)));
-    if thumbs && !drives {
-        // the thumbnail view hands the list a shortened label: once the list has filled the box, put the full display name back
-        let _ = crate::wm::LABEL_FULL.post(edit as isize, (w(&crate::shown_name(name, false)), stem_utf16_len(name, is_dir)));
-        return;
-    }
-    PostMessageW(edit, EM_SETSEL, 0, stem_utf16_len(name, is_dir) as isize);
+    // The list fills the box from display_label (which may hide the extension) after LVN_BEGINLABELEDIT returns:
+    // in every view, including Details, replace that text with the real name and select only its stem.
+    let (full, stem) = rename_box(name, is_dir);
+    let _ = crate::wm::LABEL_FULL.post(edit as isize, (w(&full), stem));
+    if thumbs && !drives { return; }
     let mut r = RECT { left: LVIR_BOUNDS as i32, ..std::mem::zeroed() };
     if SendMessageW(list, LVM_GETITEMRECT, item, &mut r as *mut _ as isize) == 0 { return; }
     let cw0 = SendMessageW(list, LVM_GETCOLUMNWIDTH, 0, 0) as i32;
@@ -198,7 +200,7 @@ pub unsafe fn begin_rename(list: HWND, edit: HWND, item: usize, is_dir: bool, na
     ImageList_GetIconSize(himl as _, &mut iw, &mut ih);
     let left = r.left + icon_x() + iw + sc(12);
     let right = (r.left + cw0 - sc(12)).max(left + sc(48));
-    let eh = sc(20).min((r.bottom - r.top - sc(8)).max(sc(16)));
+    let eh = sc(text_size::edit_height()).min((r.bottom - r.top - sc(8)).max(sc(16)));
     let top = (r.top + r.bottom - eh) / 2;
     let er = rc(left, top, right, top + eh);
     EDIT_ROW.set(item as isize);
@@ -229,6 +231,13 @@ pub unsafe fn end_rename(list: HWND) {
 }
 
 pub(crate) fn list_fonts() -> (isize, isize) {
-    if FONTS.get().0 == 0 { FONTS.set((font(14, 400, ui_face()), font(13, 400, ui_face()))); }
+    if FONTS.get().0 == 0 { FONTS.set((font(text_size::dip(14), 400, ui_face()), font(text_size::dip(13), 400, ui_face()))); }
     FONTS.get()
+}
+
+pub(crate) fn list_name_font(f_name: isize, hot: bool) -> isize {
+    if !crate::actions::underline_label(hot) { return f_name; }
+    if FONT_NAME_UL.get() == 0 { FONT_NAME_UL.set(font_ul(text_size::dip(14), 400, ui_face())); }
+    let ul = FONT_NAME_UL.get();
+    if ul != 0 { ul } else { f_name }
 }

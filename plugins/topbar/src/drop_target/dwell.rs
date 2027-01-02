@@ -1,13 +1,6 @@
 use super::*;
 
 use super::com::BarDropT;
-pub(super) unsafe fn open_as(exe: &[u16], params: &[u16]) {
-    use windows::Win32::UI::{Shell::ShellExecuteW, WindowsAndMessaging::SW_SHOWNORMAL};
-    unsafe {
-        ShellExecuteW(None, windows::core::PCWSTR::null(), windows::core::PCWSTR(exe.as_ptr()), windows::core::PCWSTR(params.as_ptr()), windows::core::PCWSTR::null(), SW_SHOWNORMAL);
-    }
-}
-
 thread_local! {
     static INSTALLED: Cell<bool> = const { Cell::new(false) };
 }
@@ -191,6 +184,6 @@ unsafe fn cancel_check() {
     if !CANCEL_FRESH.replace(false) {
         return; // this press already sent its Esc
     }
-    keybd_event(VK_ESCAPE as u8, 0, 0, 0);
-    keybd_event(VK_ESCAPE as u8, 0, KEYEVENTF_KEYUP, 0);
+    keybd_event(VK_ESCAPE as u8, 0, 0, SYNTH_TAG);
+    keybd_event(VK_ESCAPE as u8, 0, KEYEVENTF_KEYUP, SYNTH_TAG);
 }

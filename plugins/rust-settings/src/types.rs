@@ -42,14 +42,19 @@ pub(crate) enum Row {
     Preview(u8),
     /// Wraps a row with a muted second-line description inside `ROW_H`.
     Hint(Box<Row>, String),
+    /// A conditional row (`key`, shown) that expands and collapses smoothly; `row_height` uses the shared motion reveal.
+    Reveal(u32, bool, Box<Row>),
     /// Topbar live preview (`kind`: 0 clock, 1 island, 2 bar, 3 buttons) or 4-card position picker.
-    BarPreview(u8, u8), BarPosition(u8), PowerOrder, BarMenuItem(u8, bool, bool),
+    BarPreview(u8, u8), BarPosition(u8), PowerOrder, BarMenuItem(u8, bool, bool), CtxMenuItem(usize, bool, bool, String, bool),
+    /// Divider row in the context-menu editor: entries below it live in the More actions submenu.
+    CtxMenuMore,
 }
 /// What a slider sets.
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub(crate) enum Dial {
     Sound(audio::Src),
     Bright,
+    Night,
 }
 
 impl Dial {
@@ -57,12 +62,14 @@ impl Dial {
         match self {
             Dial::Sound(src) => audio::volume(src),
             Dial::Bright => bright::level(),
+            Dial::Night => winrust_common::night_light::level(),
         }
     }
-    pub(crate) fn set(self, v: f32) {
+    pub(crate) fn set(self, v: f32, dragging: bool) {
         match self {
             Dial::Sound(src) => audio::set_volume(src, v),
             Dial::Bright => bright::set(v),
+            Dial::Night => { winrust_common::night_light::set_level((v * 100.0).round() as u32, dragging); }
         }
         if self == Dial::Sound(audio::Src::Out) {
             overview::set_volume(v);
@@ -109,7 +116,7 @@ pub(crate) enum Op {
     OutDev, // playback device
     InDev,  // recording device
     AppOut(u32), // the playback device of one app (its process)
-    Night,  // night-light strength
+    Night,  // night-light switch
     NightSchedule, // the times Night Light turns on and off
     Proxy,  // asks for the proxy address
     Pac,    // asks for the proxy script address
@@ -123,9 +130,12 @@ pub(crate) enum Op {
     MiniButton,
     Look(u8), Aurora, Terminal, // WinRust look settings (look.rs), the Aurora backdrop toggle (glass/back.rs), the WinRust look in Windows Terminal
     Appearance(crate::look::Appearance),
+    CaelestiaMode, // light, dark or auto, only under the Caelestia style
     Gallery, // show or hide the standard WinRust styles below this row
     BarOpt(u8), // a %APPDATA% choice of topbar, see topbar_opts
     BarFlag(u8), StartList, StartGroups, // topbar flag; Start list and letter groups
+    ExplorerOpt(u8), ExplorerFlag(u8), // rust-explorer options, see explorer_opts
+    CtxOpt(u8), // quick context menu layout options, see menu::custom_ui
     WinRustAutoUpdate, // turns WinRust's scheduled auto-update on/off
     WinRustNotifyOnly, // switch between silent auto-install and notify-before-install
     WinRustDevChannel, // opt-in Developer update channel toggle
@@ -143,7 +153,7 @@ pub(crate) enum Op {
 }
 
 /// The languages the drop-down offers, in the order it shows them.
-pub(crate) const LANGS: [winrust_common::Lang; 15] = [winrust_common::Lang::En, winrust_common::Lang::Ru, winrust_common::Lang::Ja, winrust_common::Lang::Pt, winrust_common::Lang::Zh, winrust_common::Lang::Cs, winrust_common::Lang::Es, winrust_common::Lang::De, winrust_common::Lang::Fr, winrust_common::Lang::Tr, winrust_common::Lang::ZhTw, winrust_common::Lang::Ko, winrust_common::Lang::Uk, winrust_common::Lang::Ar, winrust_common::Lang::Pl];
+pub(crate) const LANGS: [winrust_common::Lang; 19] = [winrust_common::Lang::En, winrust_common::Lang::Ru, winrust_common::Lang::Ja, winrust_common::Lang::Pt, winrust_common::Lang::Zh, winrust_common::Lang::Cs, winrust_common::Lang::Es, winrust_common::Lang::De, winrust_common::Lang::Fr, winrust_common::Lang::Tr, winrust_common::Lang::ZhTw, winrust_common::Lang::Ko, winrust_common::Lang::Uk, winrust_common::Lang::Ar, winrust_common::Lang::Pl, winrust_common::Lang::Id, winrust_common::Lang::Nl, winrust_common::Lang::It, winrust_common::Lang::Lo];
 
 #[derive(Clone)]
 pub(crate) enum Cmd {
@@ -166,7 +176,8 @@ pub(crate) enum Cmd {
     BtPair(String),
     BtDevice(String), // a paired device: click connects or disconnects, right click offers both and to remove it
     BtRemove(String), // its trash button: removes after a second click
-    BtScan(bool), // whether the list of nearby devices is unfolded
+    BtScan,
+    BtStop,
     Portal,
     DisconnectWifi(wifi::Net), // drops the active WLAN connection of the network's adapter
     AppsSort,
@@ -191,6 +202,7 @@ pub(crate) enum Cmd {
     ResetColors,
     OpenPage(usize),
     BarAction(u8),
+    CtxMenuAction(u8),
     UiFont,
     ResetUiFont,
     /// Opens Windows Settings > Default apps on the page of this registered app; `true`: it is already the default.
@@ -216,6 +228,10 @@ pub(crate) enum Cmd {
     NativeSettings(&'static str),
     /// Opens the Windows Network Connection Status (when `up`) or Properties dialog for an adapter GUID.
     AdapterStatus(String, bool),
+    /// Copies only the visible Windows edition, version and build from About.
+    CopyWindowsInfo(String),
+    /// Copies only the displayed processor and memory from About.
+    CopyHardwareInfo(String),
 }
 pub(crate) struct Page {
     pub(crate) title: String,
@@ -260,6 +276,8 @@ pub(crate) enum Prompt {
     Dns(String),
     /// Manual IPv4 address, prefix length, and optional gateway for the selected adapter (prefill text).
     Ipv4(String),
+    /// Custom Explorer context menu entry: "Label | Executable | [Args] | [all/file/dir]".
+    CtxCustom,
 }
 
 /// Desktop pixels <-> device pixels of the arrangement picture.
@@ -283,6 +301,8 @@ impl Map {
 pub(crate) enum Act {
     /// Toggles the switch of a right-click menu handler (blocks or unblocks its CLSID).
     Menu(String, bool),
+    /// Cycles a handler's quick-menu placement (Off, In menu, Submenu).
+    MenuPlace(String, bool),
     /// Opens or closes the details of a right-click menu handler.
     MenuToggle(String),
     Home,
@@ -301,5 +321,5 @@ pub(crate) enum Act {
     Adapter(String),
     SecCard(usize),
     TopbarCard(usize),
-    BarPos(i32), PowerPill(i32), BarMenuChip(u8, bool, i32),
+    BarPos(i32), PowerPill(i32), BarMenuChip(u8, bool, i32), CtxMenuChip(usize, bool, i32),
 }

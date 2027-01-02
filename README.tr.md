@@ -30,7 +30,7 @@
   <a href="CODE_SIGNING.md">Kod imzalama politikası</a>
 </p>
 
-<p align="center"><a href="README.en.md">English</a> · <a href="README.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="README.md">Русский</a> · <a href="README.uk.md">Українська</a> · <a href="README.ja.md">日本語</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文（台灣）</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <b>Türkçe</b> · <a href="README.de.md">Deutsch</a> · <a href="README.lo.md">ພາສາລາວ</a></p>
 
 <p align="center"><img src="docs/screenshots/taskbar.webp" alt="Normal stilinde WinRust masaüstü. Mavi ve turuncu duvar kâğıdının üzerinde Rust Explorer ve Ayarlar, altta uygulama simgelerini, işlemciyi ve belleği gösteren çubuk" width="100%"></p>
 
@@ -109,7 +109,7 @@ Kullanıcı Hesabı Denetimi (UAC) **başka bir yöneticinin** parolasını iste
 
 **Dil seçimi.** Yeni kurulumda varsayılan dil Rusçadır; önceden kaydedilmiş dil tercihi korunur. Pencerenin köşesindeki açılır menüden **Türkçe** seçebilirsiniz. Desteklenen diller İngilizce, Rusça, Japonca, Brezilya Portekizcesi, Basitleştirilmiş Çince, Çekçe, İspanyolca, Almanca, Fransızca, Türkçe, Geleneksel Çince (Tayvan), Korece, Ukraynaca, Arapça ve Lehçedir. Çevirisi eksik metinler İngilizce görünür. Aynı listeye çubuktaki dişli simgesinden **Bar settings → Language** (Çubuk ayarları → Dil) veya rust-settings uygulamasında **Kişiselleştirme → Arayüz dili** üzerinden ulaşabilirsiniz.
 
-Seçim `%ProgramData%\WinRust\lang.txt` dosyasına kaydedilir (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`, `ar`, `pl`). Çalışan tüm WinRust programları bir saniye içinde yeni dile geçer. Yeniden başlatmak gerekmez. Pencere açılırken oluşturulan menüler ve sütun başlıkları gibi metinler pencereyi yeniden açtığınızda güncellenir.
+Seçim `%ProgramData%\WinRust\lang.txt` dosyasına kaydedilir (`en`, `ru`, `ja`, `pt`, `zh`, `cs`, `es`, `de`, `fr`, `tr`, `zh-TW`, `ko`, `uk`, `ar`, `pl`, `lo`). Çalışan tüm WinRust programları bir saniye içinde yeni dile geçer. Yeniden başlatmak gerekmez. Pencere açılırken oluşturulan menüler ve sütun başlıkları gibi metinler pencereyi yeniden açtığınızda güncellenir.
 
 </details>
 
@@ -186,7 +186,7 @@ Windows 11 tarzı çubukta pencereler, saat, ses düzeyi ve menüler bulunur. Ex
 | Kısayol | İşlev |
 |---|---|
 | Win+Ctrl+1/2/3 veya Win+&#96; | Masaüstleri arasında geçiş |
-| Win+1…9 | Çubuktaki ilgili uygulamayı açma |
+| Win+1…9,0 / Win+Shift+1…9,0 | Çubuktaki ilgili uygulamayı açma |
 | Win+D | Masaüstünü gösterme |
 | Win+I | Ayarlar’ı açma |
 | Win+E | Dosya yöneticisini açma |
@@ -214,6 +214,7 @@ Sekmeli dosya yöneticisini ve masaüstünü sağlar. Sol bölmede Geri Dönüş
 - Sağ tıklama menüsünden **ZIP olarak sıkıştır** (tüm çekirdekler) veya **Buraya çıkar** (ZIP ve 7z) seçilebilir. WinRust kendi ZIP motorunu kullanır. `.zip` dosyalarını klasör gibi gezebilir, içlerinden dosya kopyalayabilir veya açabilirsiniz.
 - Diğer programlardaki **Klasörde göster** komutu dosyayı seçer. İndirilenler, Belgeler, Masaüstü, Resimler, Müzik, Videolar ve sabitlenmiş klasörlerde açık pencere yokken de çalışır. Farenin geri ve ileri düğmeleri desteklenir.
 - Masaüstüne sağ tıklayarak simge ve metinleri gizleyebilir veya boyutlandırabilir, Görüntü ayarları ve Kişiselleştir seçeneklerine ulaşabilirsiniz. Masaüstü ve klasör menülerinden o konumda cmd veya PowerShell’i yönetici olarak açabilirsiniz.
+- Masaüstü simge grupları simgeleri sekmeli panellerde toplar. Masaüstünde boş bir yere sağ tıklayıp **Yeni simge grubu**'nu seçin, simgeleri üzerine bırakın (bir klasörse kopyalama mı taşıma mı diye sorar) ya da geri alın; bir sekmeyi bir klasöre yöneltirseniz içeriğini canlı gösterir. Simge grubunun kendi menüsünden simge / liste görünümü, simge boyutu ve sıralama değiştirilir; **Simge grubunu dağıt** simgeleri masaüstüne geri verir. Yerleşim `%APPDATA%\WinRust\fences.txt` dosyasında tutulur ve çubuğun temasıyla saydamlığına uyar. `rust-explorer --import-fences <dosya> --preview` hazır bir yerleşimi içe aktarır ([biçim](docs/fences-import.md)).
 - Telefonlar ve kameralar Taşınabilir cihazlar altında görünür. İçeriklerine göz atabilir ve dosyaları açabilirsiniz.
 
 ### rust-explorer-app
@@ -253,7 +254,7 @@ Yalnızca dosya ve kısayol eklenir. Win+I ve çubuk menüleri WinRust Ayarları
 
 Başlat menüsündeki **WinRust Shortcuts** ile kayıtlı altı aracın (`rust-search`, `topbar`, `rust-explorer`, `rtaskmgr-win32`, `photoview`, `wiztree`) genel ve pencere içi kısayollarını görüntüleyip değiştirebilirsiniz. Tuş birleşimlerini kaydetme, çakışma denetimi, değişiklikleri anında uygulama ve varsayılanlara dönme desteklenir.
 
-Program dosyası, kısayol ve `%APPDATA%\WinRust\shortcuts.txt` eklenir. Standart Windows, iletişim kutusu ve kabuk kısayolları (`Ctrl+C`, `Ctrl+X`, `Ctrl+V`, `Ctrl+A`, `Esc`, `Shift+Delete`, `Alt+Tab`, `Win+1..9` vb.), `wintools`, `rust-settings` ve `rust-search` mod kısayolları bilinçli olarak bu dosyanın dışında tutulur.
+Program dosyası, kısayol ve `%APPDATA%\WinRust\shortcuts.txt` eklenir. Standart Windows, iletişim kutusu ve kabuk kısayolları (`Ctrl+C`, `Ctrl+X`, `Ctrl+V`, `Ctrl+A`, `Esc`, `Shift+Delete`, `Alt+Tab`, `Win+1..9,0 / Win+Shift+1..9,0` vb.), `wintools`, `rust-settings` ve `rust-search` mod kısayolları bilinçli olarak bu dosyanın dışında tutulur.
 
 ### debloat
 
@@ -302,6 +303,8 @@ Kaldırma işlemi değişikliklerden önce kaydedilen ayarları geri yükler. `p
 <td width="33%" valign="top"><img src="docs/screenshots/styles/lagoon.webp" alt="Lagün"><br><b>Lagün</b><br><sub>Yeşilden maviye geçişli koyu turkuaz</sub></td>
 </tr>
 </table>
+
+**Caelestia**, çubuğu yuvarlatılmış bir ekran çerçevesi içinde sola yerleştirir ve renklerini duvar kâğıdından alır. Stil seçiliyken **Ayarlar → Kişiselleştirme** altında **Dinamik renk düzeni** (Otomatik, Açık veya Koyu) bulunur. Stili gösteren her WinRust programı, çubuk olsun olmasın bu renkleri kullanır; çubuk Windows’u da buna göre değiştirir. Bu çubuktaki bir uygulama simgesini değiştirmek için `%LOCALAPPDATA%\caelestia-icons\` klasörüne uygulamanın çalıştırılabilir dosyasıyla aynı adlı bir SVG koyun (`code.exe` için `code.svg`); yalnızca `<path>` öğeleri okunur ve vurgu rengiyle çizilir. PNG dosyaları da olur.
 
 <details>
 <summary><b>Kayıtlı görünümler, tema dosyaları ve önizleme saydamlığı</b></summary>
@@ -379,7 +382,7 @@ Aynı bilgisayarda sürekli çalışan programlar, v0.5.7’de olay tabanlı iş
 
 [Discord topluluğunda](https://discord.gg/5H4r7kBsxP) diğer kullanıcılarla ve geliştiriciyle İngilizce veya Rusça sohbet edebilir, yardım alabilir, fikirlerinizi ve masaüstü düzeninizi paylaşabilirsiniz.
 
-- **Hata mı buldunuz veya bir özellik mi istiyorsunuz?** [Yeni bir kayıt açın](https://github.com/yavasilek/WinRust/issues/new). Windows sürümünüzü ve kurulu eklentileri belirtin. Sorun kurulumla ilgiliyse `%ProgramData%\plugin-launcher\install.log` dosyasının son kısmını ekleyin. İngilizce veya Rusça yazabilirsiniz.
+- **Hata mı buldunuz veya bir özellik mi istiyorsunuz?** [Yeni bir kayıt açın](https://github.com/yavasilek/WinRust/issues/new). Windows sürümünüzü ve kurulu eklentileri belirtin. Sorun kurulumla ilgiliyse `%ProgramData%\plugin-launcher\install.log`, `rs-shell` ile ilgiliyse `%LOCALAPPDATA%\rs-shell\log.txt` dosyasının son kısmını ekleyin. İngilizce veya Rusça yazabilirsiniz.
 - **Çekme isteklerinizi bekliyoruz.** Her çekme isteği (PR) tek bir düzeltme veya özellik içermelidir. Kodu derleyip test edin (`cargo test --workspace`). Çok sayıda farklı değişikliği birleştiren büyük PR’lar incelemesi zor olduğundan kapatılır.
 - **Çeviriler** kaynak kodda, `common/` içindeki `t!` ve `tf!` makrolarında yer alır. Yeni bir dili hem burada hem de her metinde tanımlamanız gerekir.
 

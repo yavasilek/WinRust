@@ -5,11 +5,13 @@ use std::path::PathBuf;
 use windows::{core::*, Win32::{Foundation::*, System::{Com::*, Ole::*}, UI::Shell::*}};
 
 mod portable;
+mod portable_worker;
 #[allow(clippy::duplicate_mod)]
 mod fileop;
 mod copy_sink;
 mod rename_sink;
 mod clip;
+mod decode;
 mod pad;
 mod later;
 #[allow(clippy::duplicate_mod)]
@@ -17,13 +19,15 @@ mod menu_util;
 #[allow(clippy::duplicate_mod)]
 mod menu;
 mod ole_pump;
+mod quick_ext;
 mod bg_menu;
 mod drop_async;
+mod drop_menu;
 mod drop_util;
 mod drop;
 mod tab_drop;
 
-pub use portable::{PORTABLE, PortableDevice, is_portable, paste_target, portable_device_list, portable_properties, portable_rows, open_portable, PortablePidl, marshal_portable, enter_portable};
+pub use portable::{PORTABLE, PortableDevice, PortableScan, is_portable, paste_target, fetch_portable_devices, portable_properties, portable_rows, portable_rows_worker, open_portable, PortablePidl, marshal_portable, marshal_portable_dir, hydrate_portable_items, enter_portable};
 use portable::name_of;
 
 pub(crate) use fileop::{tracked_fileop, tracked_copy_as};
@@ -31,15 +35,16 @@ pub use fileop::{paste_items, move_as, copy_as, delete_recycle, delete_permanent
 #[cfg(test)]
 pub use fileop::{fileop, test_provider_conflicts};
 
-pub use later::{image_so_far, picture_path};
-pub use clip::{start_thumbs, image, clip_set, has_files, can_paste, can_paste_link, clip_get, clip_clear, clip_text, clip_text_get, data_object_for, when_free};
+pub use later::{image, image_so_far, picture_path};
+pub use clip::{start_thumbs, clip_set, has_files, can_paste, can_paste_link, clip_get, clip_clear, clip_text, clip_text_get, data_object_for, when_free};
 pub use pad::pad_group;
 
 pub use menu_util::{menu_msg, MenuChoice};
 pub(crate) use menu_util::{top_windows, keep_on_screen};
 
 pub use menu::{show, is_busy};
-pub use bg_menu::show_folder_bg;
+pub(crate) use quick_ext::{QuickExtensions, append_quick_extensions};
+pub use bg_menu::{ShellEntry, show_desktop_bg, show_folder_bg};
 #[cfg(test)]
 pub use menu::menu_dump;
 
@@ -71,13 +76,14 @@ pub(super) fn failed(e: Error) -> Outcome {
 }
 
 pub(super) unsafe fn finish(fo: &IFileOperation, r: Result<()>) -> Outcome {
+    // Check GetAnyOperationsAborted even when PerformOperations returned Err: cancelling on MTP/portable
+    // devices or conflict dialogs can return a provider HRESULT while marking the operation aborted.
+    let aborted = unsafe { fo.GetAnyOperationsAborted() }.is_ok_and(|a| a.as_bool());
     match r {
+        Err(_) if aborted => Outcome::Cancelled,
         Err(e) => failed(e),
-        Ok(()) => match unsafe { fo.GetAnyOperationsAborted() } {
-            Ok(aborted) if aborted.as_bool() => Outcome::Cancelled,
-            Ok(_) => Outcome::Done,
-            Err(e) => Outcome::Failed(error_text(&e)),
-        },
+        Ok(()) if aborted => Outcome::Cancelled,
+        Ok(()) => Outcome::Done,
     }
 }
 
@@ -131,13 +137,11 @@ impl IFileOperationProgressSink_Impl for DeleteSink_Impl {
     fn PreCopyItem(&self, _: u32, _: Ref<IShellItem>, _: Ref<IShellItem>, _: &PCWSTR) -> Result<()> { Ok(()) }
     fn PostCopyItem(&self, _: u32, _: Ref<IShellItem>, _: Ref<IShellItem>, _: &PCWSTR, _: HRESULT, _: Ref<IShellItem>) -> Result<()> { Ok(()) }
     fn PreDeleteItem(&self, _: u32, psiitem: Ref<IShellItem>) -> Result<()> {
-        if !self.top_level.is_empty() {
-            if let Some(p) = psiitem.ok().ok().and_then(|it| unsafe { name_of(it, SIGDN_DESKTOPABSOLUTEPARSING).map(PathBuf::from) }) {
-                if let Ok(mut s) = self.job.current.lock() {
+        if !self.top_level.is_empty()
+            && let Some(p) = psiitem.ok().ok().and_then(|it| unsafe { name_of(it, SIGDN_DESKTOPABSOLUTEPARSING).map(PathBuf::from) })
+                && let Ok(mut s) = self.job.current.lock() {
                     *s = p.file_name().map_or_else(|| p.to_string_lossy().into_owned(), |n| n.to_string_lossy().into_owned());
                 }
-            }
-        }
         self.wait()
     }
     fn PostDeleteItem(&self, _: u32, psiitem: Ref<IShellItem>, hrdelete: HRESULT, psinewlycreated: Ref<IShellItem>) -> Result<()> {
@@ -175,9 +179,10 @@ pub fn desktop_dirs() -> Vec<PathBuf> {
 }
 
 /// A known folder where Windows says it is (it may be moved to another drive).
+/// Uses `KF_FLAG_DONT_VERIFY` so startup never stalls probing OneDrive or offline redirected folders.
 pub fn known_dir(id: &GUID) -> Option<PathBuf> {
     unsafe {
-        let p = SHGetKnownFolderPath(id, KF_FLAG_DEFAULT, None).ok()?;
+        let p = SHGetKnownFolderPath(id, KF_FLAG_DONT_VERIFY, None).ok()?;
         let s = p.to_string().ok();
         CoTaskMemFree(Some(p.0 as *const c_void));
         s.map(PathBuf::from)

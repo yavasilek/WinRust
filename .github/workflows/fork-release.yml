@@ -5,7 +5,7 @@ on:
       version:
         description: 'Тег релиза (v + версия Cargo.toml)'
         required: true
-        default: v0.9.2
+        default: v0.9.3
         type: string
 permissions:
   contents: read
@@ -15,7 +15,15 @@ concurrency:
 jobs:
   build:
     if: github.repository == 'yavasilek/WinRust' && github.ref == 'refs/heads/main'
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            os: windows-latest
+          - arch: arm64
+            os: windows-11-arm
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +47,8 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -X utf8 scripts/check-zh-tw.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Check locale catalogs
+        run: python -X utf8 scripts/check-locales.py
       - name: Build all components
         run: powershell -ExecutionPolicy Bypass -File scripts\build-all.ps1
       - name: Test localized WinTools shortcuts
@@ -47,7 +57,7 @@ jobs:
         run: powershell -ExecutionPolicy Bypass -File scripts\check.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: fork-installer-x64
+          name: fork-installer-${{ matrix.arch }}
           path: target/release/plugin-launcher.exe
           if-no-files-found: error
   publish:
@@ -64,7 +74,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: fork-installer-x64
-          path: release-assets
+          path: release-assets/x64
+      - uses: actions/download-artifact@v4
+        with:
+          name: fork-installer-arm64
+          path: release-assets/arm64
       - name: Sign and verify release
         env:
           VERSION: ${{ inputs.version }}
@@ -76,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
         run: |
-          gh release create "$VERSION" release-assets/WinRust.exe release-assets/manifest.txt release-assets/manifest.sig \
+          gh release create "$VERSION" release-assets/WinRust.exe release-assets/manifest.txt release-assets/manifest.sig release-assets/WinRust-arm64.exe release-assets/manifest-arm64.txt release-assets/manifest-arm64.sig \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "WinRust $VERSION (yavasilek fork)" \
-            --notes "Независимая сборка x64 форка yavasilek/WinRust. При новой установке русский язык выбран по умолчанию; сохранённые языковые настройки не изменяются. Манифест обновлений подписан Ed25519; подписи Authenticode нет. Оригинал: https://github.com/HuhDept/WinRust. Перед заменой компонентов оболочки Windows проверьте сборку в виртуальной машине." --latest
+            --notes "Независимые сборки x64 и ARM64 форка yavasilek/WinRust. При новой установке русский язык выбран по умолчанию; сохранённые языковые настройки не изменяются. Манифест обновлений подписан Ed25519; подписи Authenticode нет. Оригинал: https://github.com/HuhDept/WinRust. Перед заменой компонентов оболочки Windows проверьте сборку в виртуальной машине." --latest
           gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName,assets,url
